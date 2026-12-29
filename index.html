@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M3-R5.1 Python July 2026 Exam Paper | Vidya Computer Education Fatehpur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hindi-text {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    /* Hide elements dynamically based on language mode */
+    body.lang-en .lang-block-hi { display: none !important; }
+    body.lang-hi .lang-block-en { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Institute Header Banner -->
+  <header class="bg-gradient-to-r from-indigo-900 via-blue-800 to-indigo-900 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold tracking-wide mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            NIELIT O-LEVEL ONLINE PRACTICE TEST
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Vidya Computer Education Fatehpur
+          </h1>
+          <p class="mt-1 text-sm sm:text-base text-blue-100 font-medium">
+            M3-R5.1 : Programming and Problem Solving through Python (July 2026 Exam Paper)
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-2">
+          <a href="https://vidyacomputereducation.github.io/my-website/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            vidyacomputereducation.github.io/my-website/
+          </a>
+          <span class="text-xs text-blue-200">Total Questions: 96 (Q1–34 &amp; Q39–100)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Score & Controls Toolbar -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Live Score Counters -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold">
+          <div class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200">
+            Score: <span id="scoreDisplay" class="font-extrabold">0</span> / 96
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Correct: <span id="correctDisplay" class="font-extrabold">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+            Wrong: <span id="wrongDisplay" class="font-extrabold">0</span>
+          </div>
+          <div class="hidden sm:block px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
+            Attempted: <span id="attemptedDisplay" class="font-extrabold">0</span>/96
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Language Toggle -->
+          <select id="langSelect" aria-label="Select Language"
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="both">Hindi + English</option>
+            <option value="en">English Only</option>
+            <option value="hi">Hindi Only</option>
+          </select>
+
+          <!-- Filter Dropdown -->
+          <select id="filterSelect" aria-label="Filter Questions"
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (96)</option>
+            <option value="unanswered">Unanswered</option>
+            <option value="correct">Correct Only</option>
+            <option value="wrong">Wrong Only</option>
+          </select>
+
+          <!-- Show All Answers Toggle -->
+          <button id="toggleAllBtn" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            Show All Answers
+          </button>
+
+          <!-- Reset Quiz Button -->
+          <button id="resetBtn" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-1.5 mt-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
+
+    <!-- Quick Question Navigator -->
+    <details class="mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <summary class="px-4 py-3 cursor-pointer font-semibold text-sm text-slate-800 flex items-center justify-between hover:bg-slate-50 select-none">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+          Quick Question Jump Palette (Q1 – Q100)
+        </span>
+        <span class="text-xs text-slate-500">Click to expand/collapse</span>
+      </summary>
+      <div class="p-4 border-t border-slate-100 bg-slate-50/60">
+        <div id="navGrid" class="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 gap-1.5"></div>
+        <p class="mt-3 text-xs text-slate-500">
+          Note: Questions 35–38 are omitted as they were missing in the original printed paper.
+        </p>
+      </div>
+    </details>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-6"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 text-center space-y-2">
+      <p class="text-base font-bold text-white">Vidya Computer Education Fatehpur</p>
+      <p class="text-xs sm:text-sm text-slate-400">
+        NIELIT O-Level (M1-R5, M2-R5, M3-R5.1, M4-R5) Study Material &amp; Interactive Mock Tests
+      </p>
+      <p class="text-xs text-amber-400">
+        Visit: <a href="https://vidyacomputereducation.github.io/my-website/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-300">vidyacomputereducation.github.io/my-website/</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Custom Modal for Reset Confirmation (No alert/confirm used) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Reset Practice Test?</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Are you sure you want to clear all your selected answers and reset your score to 0?
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete dataset of all 96 questions from M3-R5.1 July 2026 Exam Paper
+    const quizData = [
+      {
+        num: 1,
+        hi: "निम्नलिखित में से किस प्रॉब्लम में पुनरावृत्ति प्रक्रिया की आवश्यकता होती है ?\na. फैक्टोरियल गणना\nb. संख्याओं का योग\nc. डेसिमल को बाइनरी में बदलना\nd. दो वैरिएबलों का आदान-प्रदान",
+        en: "Which of the following problems requires iterative processing ?\na. Factorial computation\nb. Summation of numbers\nc. Decimal to Binary conversion\nd. Exchanging two variables",
+        options: {
+          A: { hi: "केवल a, b, c", en: "a, b, c only" },
+          B: { hi: "केवल a, c, d", en: "a, c, d only" },
+          C: { hi: "केवल b और d", en: "b and d only" },
+          D: { hi: "केवल a और c", en: "a and c only" }
+        },
+        ans: "A",
+        exp: "Factorial computation, summation of numbers, and repeated division for decimal-to-binary conversion all require loops (iteration), whereas swapping two variables is a single sequential step."
+      },
+      {
+        num: 2,
+        hi: "कौन सा पायथन कॉन्स्टेंट ऐसी वैल्यू को दिखाता है जो किसी वैल्यू के न होने का संकेत देती है ?",
+        en: "Which Python constant represents a value that indicates absence of a value ?",
+        options: {
+          A: { hi: "एंप्टी स्ट्रिंग", en: "Empty string" },
+          B: { hi: "फाल्स", en: "False" },
+          C: { hi: "0", en: "0" },
+          D: { hi: "इनमें से कोई नहीं (None)", en: "None" }
+        },
+        ans: "D",
+        exp: "In Python, the built-in constant `None` represents the absence of a value or a null value."
+      },
+      {
+        num: 3,
+        hi: "अभिकथन A : फैक्टोरियल गणना में रिकर्शन, आईटरेशन की तुलना में कम मेमोरी-कुशल होता है।\nकारण R : रिकर्शन इंटरमिडिएट परिणामों को फ़ंक्शन कॉल स्टैक पर स्टोर करता है।",
+        en: "Assertion A : In factorial computation, recursion is less memory-efficient than iteration.\nReason R : Recursion stores intermediate results on the function call stack.",
+        options: {
+          A: { hi: "A गलत, R सही", en: "A false, R true" },
+          B: { hi: "A सही, R गलत", en: "A true, R false" },
+          C: { hi: "A और R सही, R, A का सही स्पष्टीकरण नहीं है", en: "A and R true, R is not correct explanation of A" },
+          D: { hi: "A और R सही, R, A की व्याख्या करता है", en: "A and R true, R explains A" }
+        },
+        ans: "D",
+        exp: "Each recursive call adds a new stack frame to the call stack, consuming O(n) memory, whereas iteration uses O(1) memory."
+      },
+      {
+        num: 4,
+        hi: "फ्लोचार्ट में निर्णय लेने के लिए प्रयुक्त प्रतीक है :",
+        en: "The symbol used for decision-making in a flowchart is :",
+        options: {
+          A: { hi: "आयत", en: "Rectangle" },
+          B: { hi: "समांतर चतुर्भुज", en: "Parallelogram" },
+          C: { hi: "डायमंड", en: "Diamond" },
+          D: { hi: "अंडाकार", en: "Oval" }
+        },
+        ans: "C",
+        exp: "A Diamond symbol represents a decision or branching point (True/False or Yes/No) in a flowchart."
+      },
+      {
+        num: 5,
+        hi: "नीचे दिए गए पायथन कोड पर विचार करें। y का अंतिम मान क्या होगा ?",
+        en: "Consider following Python code. What will be the final value of y ?",
+        code: "x, y = 5, 0\nwhile x > 0:\n    x -= 1\n    if x == 2: continue\n    y += x",
+        options: {
+          A: { hi: "8", en: "8" },
+          B: { hi: "9", en: "9" },
+          C: { hi: "10", en: "10" },
+          D: { hi: "11", en: "11" }
+        },
+        ans: "A",
+        exp: "x decrements to 4 (y=4), 3 (y=7), 2 (skipped by continue), 1 (y=8), 0 (y=8). Final value of y is 4 + 3 + 1 + 0 = 8."
+      },
+      {
+        num: 6,
+        hi: "पायथन फ़ंक्शंस से जुड़े इन स्टेटमेंट्स को True (T) या False (F) के तौर पर मार्क करें :\n1. eval() फ़ंक्शन एक स्ट्रिंग को पायथन कोड में बदलता है और उसे एक्ज़ीक्यूट करता है।\n2. strip() स्ट्रिंग के सिर्फ़ बाईं ओर से कैरेक्टर्स को हटाता है।\n3. isdigit() True रिटर्न करता है अगर सभी कैरेक्टर्स डिजिट्स हों।\n4. random() 0 और 1 के बीच एक इंटीजर रिटर्न करता है।",
+        en: "Mark the following statements pertaining to Python functions as True (T) or False (F) :\n1. eval() function converts a string into Python code and executes it.\n2. strip() removes characters only from the left side of a string.\n3. isdigit() returns True if all characters are digits.\n4. random() returns an integer between 0 and 1.",
+        options: {
+          A: { hi: "1-T, 2-T, 3-T, 4-T", en: "1-T, 2-T, 3-T, 4-T" },
+          B: { hi: "1-F, 2-F, 3-T, 4-F", en: "1-F, 2-F, 3-T, 4-F" },
+          C: { hi: "1-T, 2-F, 3-F, 4-T", en: "1-T, 2-F, 3-F, 4-T" },
+          D: { hi: "1-T, 2-F, 3-T, 4-F", en: "1-T, 2-F, 3-T, 4-F" }
+        },
+        ans: "D",
+        exp: "1 is True; 2 is False (strip() removes from both ends; lstrip() removes from left); 3 is True; 4 is False (random() returns a float in [0.0, 1.0))."
+      },
+      {
+        num: 7,
+        hi: "जब किसी मौजूदा फ़ाइल को \"w+\" मोड में खोला जाता है, तो क्या होता है ?",
+        en: "What happens when an existing file is opened in \"w+\" mode ?",
+        options: {
+          A: { hi: "फ़ाइल को बिना ट्रंकेशन के केवल रिडिंग के लिए खोला जाता है", en: "File is opened for reading only without truncation" },
+          B: { hi: "फ़ाइल को केवल राइटिंग के लिए खोला जाता है और डेटा को अपेंड किया जाता है", en: "File is opened for writing only and data is appended" },
+          C: { hi: "फ़ाइल को रिड और राइट करने के लिए खोला जाता है, और मौजूदा कंटेंट को इरेज़ कर दिया जाता है", en: "File is opened for reading and writing, and existing content is erased" },
+          D: { hi: "फ़ाइल को अपेंड करने और रिडिंग के लिए खोला जाता है", en: "File is opened for appending and reading" }
+        },
+        ans: "C",
+        exp: "\"w+\" opens a file for both writing and reading, truncating (erasing) existing content if the file already exists."
+      },
+      {
+        num: 8,
+        hi: "अगर कोई वेरिएबल लोकल, एनक्लोज़िंग या ग्लोबल स्कोप में नहीं मिलता है, तो पायथन _________ में ढूंढता है।",
+        en: "If a variable is not found in Local, Enclosing, or Global scopes, Python searches :",
+        options: {
+          A: { hi: "सिर्फ़ लोकल स्कोप में दोबारा", en: "Only the Local scope again" },
+          B: { hi: "एनक्लोज़िंग स्कोप में दोबारा", en: "The Enclosing scope again" },
+          C: { hi: "बिल्ट-इन स्कोप में", en: "The Built-in scope" },
+          D: { hi: "मॉड्यूल नेमस्पेस में", en: "The module namespace" }
+        },
+        ans: "C",
+        exp: "According to Python's LEGB rule (Local → Enclosing → Global → Built-in), the Built-in scope is searched last."
+      },
+      {
+        num: 9,
+        hi: "नीचे दिए गए कोड का आउटपुट क्या होगा ?",
+        en: "What will be the output of the code below ?",
+        code: "a = [1, 2, 3]\nb = a\na.append(4)\nprint(b)",
+        options: {
+          A: { hi: "कोई नहीं", en: "None" },
+          B: { hi: "[1, 2, 3]", en: "[1, 2, 3]" },
+          C: { hi: "एरर", en: "Error" },
+          D: { hi: "[1, 2, 3, 4]", en: "[1, 2, 3, 4]" }
+        },
+        ans: "D",
+        exp: "`b = a` creates an alias pointing to the exact same list object in memory, so appending 4 to `a` is reflected in `b`."
+      },
+      {
+        num: 10,
+        hi: "संख्या 25 को डेसिमल से बाइनरी में बदलने के लिए, कौन-सा बाइनरी निरूपण सही है ?",
+        en: "For decimal-to-binary conversion of number 25, which binary representation is correct ?",
+        options: {
+          A: { hi: "11001", en: "11001" },
+          B: { hi: "10011", en: "10011" },
+          C: { hi: "10101", en: "10101" },
+          D: { hi: "11100", en: "11100" }
+        },
+        ans: "A",
+        exp: "25 = 16 + 8 + 0 + 0 + 1 = 1×2⁴ + 1×2³ + 0×2² + 0×2¹ + 1×2⁰ = 11001₂."
+      },
+      {
+        num: 11,
+        hi: "पायथन में, एक डायनामिक लिस्ट में n एलिमेंट्स को अपेंड करने की स्पेस कॉम्प्लेक्सिटी क्या है ?",
+        en: "In Python, what is the space complexity of appending n elements into a dynamic list ?",
+        options: {
+          A: { hi: "O(n log n)", en: "O(n log n)" },
+          B: { hi: "O(n)", en: "O(n)" },
+          C: { hi: "O(1)", en: "O(1)" },
+          D: { hi: "O(log n)", en: "O(log n)" }
+        },
+        ans: "B",
+        exp: "Storing n elements in a dynamic array/list requires linear memory proportional to n, which is O(n)."
+      },
+      {
+        num: 12,
+        hi: "पायथन में, सॉर्ट किए गए ऐरे के लिए कौन सा सर्चिंग एल्गोरिदम उपयुक्त है ?",
+        en: "In Python, which searching algorithm is suitable for sorted arrays ?",
+        options: {
+          A: { hi: "लीनियर सर्च", en: "Linear Search" },
+          B: { hi: "हैश सर्च", en: "Hash Search" },
+          C: { hi: "जंप सर्च", en: "Jump Search" },
+          D: { hi: "बाइनरी सर्च", en: "Binary Search" }
+        },
+        ans: "D",
+        exp: "Binary Search works on sorted arrays by repeatedly dividing the search interval in half in O(log n) time."
+      },
+      {
+        num: 13,
+        hi: "पायथन में एलिमेंट एक्सेस के लिए इनमें से किसकी औसत-केस टाइम कॉम्प्लेक्सिटी O(1) है ?",
+        en: "Which of the following has the average-case time complexity of O(1) for element access in Python ?",
+        options: {
+          A: { hi: "डिक्शनरी", en: "Dictionary" },
+          B: { hi: "ट्यूपल", en: "Tuple" },
+          C: { hi: "सेट", en: "Set" },
+          D: { hi: "लिस्ट", en: "List" }
+        },
+        ans: "A",
+        exp: "Python dictionaries are implemented using hash tables, allowing key-based element lookup/access in O(1) average time."
+      },
+      {
+        num: 14,
+        hi: "नीचे दिए गए पायथन फ़ंक्शन पर विचार करें :\nइनमें से कौन सा सही है ?\n1. n >= 0 के लिए फ़ंक्शन हमेशा समाप्त होता है।\n2. बहुत बड़े n के लिए, रिकर्शन डेप्थ एरर हो सकता है।\n3. नेगेटिव n के लिए, फ़ंक्शन इनफिनिट रिकर्शन में चला जाता है।\n4. इसके बराबर का इटरेटिव सॉल्यूशन रिकर्शन डेप्थ की समस्या से बचाता है।",
+        en: "Consider the following Python function :\nWhich of the following is correct ?\n1. The function always terminates for n >= 0.\n2. For very large n, recursion depth error may occur.\n3. For negative n, function goes into infinite recursion.\n4. Equivalent iterative solution avoids recursion depth issue.",
+        code: "def fact(n):\n    if n == 0:\n        return 1\n    else:\n        return n * fact(n-1)",
+        options: {
+          A: { hi: "केवल 1, 2, 3", en: "1, 2, 3 only" },
+          B: { hi: "केवल 2, 3, 4", en: "2, 3, 4 only" },
+          C: { hi: "केवल 1, 4", en: "1, 4 only" },
+          D: { hi: "1, 2, 3, 4", en: "1, 2, 3, 4" }
+        },
+        ans: "D",
+        exp: "All four statements are mathematically/theoretically true for this standard recursive factorial implementation."
+      },
+      {
+        num: 15,
+        hi: "नीचे दिए गए प्रश्न में एक अभिकथन A और एक कारण R शामिल है। आपको दिए गए विकल्पों में से सही विकल्प चुनना है।\nअभिकथन A : फ्लोचार्ट किसी एल्गोरिदम के लॉजिक को विज़ुअलाइज़ करने में मदद करते हैं।\nकारण R : फ्लोचार्ट प्रोग्रामों के मशीन-निष्पादन योग्य निरूपण होते हैं।",
+        en: "The following question consists of an Assertion A and a Reason R. You need to choose the correct option from the given options.\nAssertion A : Flowcharts help visualize the logic of an algorithm.\nReason R : Flowcharts are machine-executable representations of programs.",
+        options: {
+          A: { hi: "A और R सही हैं, R सही स्पष्टीकरण है", en: "A and R true, R correct explanation" },
+          B: { hi: "A और R सही हैं, R सही स्पष्टीकरण नहीं है", en: "A and R true, R not correct explanation" },
+          C: { hi: "A सही है, R गलत है", en: "A true, R false" },
+          D: { hi: "A गलत है, R सही है", en: "A false, R true" }
+        },
+        ans: "C",
+        exp: "Flowcharts are graphical diagrams for human understanding/visualization (A is true), not machine-executable code (R is false)."
+      },
+      {
+        num: 16,
+        hi: "अगर कोई वेरिएबल नेम लोकल, एनक्लोज़िंग और ग्लोबल स्कोप में मौजूद हो, तो किसे चुना जाता है ?",
+        en: "If a variable name exists in local, enclosing, and global scopes, which one is chosen ?",
+        options: {
+          A: { hi: "ग्लोबल", en: "Global" },
+          B: { hi: "एनक्लोज़िंग", en: "Enclosing" },
+          C: { hi: "बिल्ट-इन", en: "Built-in" },
+          D: { hi: "लोकल", en: "Local" }
+        },
+        ans: "D",
+        exp: "By the LEGB scope resolution rule, Local scope has the highest priority and is checked first."
+      },
+      {
+        num: 17,
+        hi: "एक प्रोग्रामर एक ऐसा एल्गोरिदम बनाना चाहता है जो यह जांच सके कि कोई संख्या अभाज्य है या नहीं। वे इसे 2 से n - 1 तक के सभी पूर्णांकों से संख्या को विभाजित करके लागू करते हैं। n = 9973 के लिए, प्रोग्राम को चलने में बहुत समय लगता है। कौन सा ऑप्टीमाइजेशन लागू किया जाना चाहिए ?",
+        en: "A programmer wants to create an algorithm that checks if a number is prime. They implement it by dividing the number by all integers from 2 to n - 1. For n = 9973, the program takes a long time to run. Which optimization should be applied ?",
+        options: {
+          A: { hi: "केवल √n तक विभाजित करें।", en: "Divide only up to √n ." },
+          B: { hi: "केवल विषम संख्याओं से विभाजित करें।", en: "Divide only by odd numbers." },
+          C: { hi: "रिकर्सिव फैक्टोरियल-आधारित जांच का उपयोग करें।", en: "Use a recursive factorial-based check." },
+          D: { hi: "भाजकों पर बाइनरी सर्च का उपयोग करें।", en: "Use binary search on divisors." }
+        },
+        ans: "A",
+        exp: "If a number n has a divisor larger than √n, its corresponding pair divisor must be smaller than √n. Checking up to √n reduces complexity from O(n) to O(√n)."
+      },
+      {
+        num: 18,
+        hi: "पायथन में फॉर लूप के बारे में इनमें से कौन-से कथन सही हैं ?\n1. ये लिस्ट, स्ट्रिंग और रेंज पर इटरेट कर सकते हैं।\n2. इनमें हमेशा एक एल्स शामिल होना चाहिए।\n3. ब्रेक अगले इटरेशन पर चला जाता है।\n4. एल्स तभी चलता है जब लूप ब्रेक से ख़त्म न हो।",
+        en: "Which of the following statements are true about for loops in Python ?\n1. They can iterate over lists, strings, and ranges.\n2. They must always include an else.\n3. break skips to the next iteration.\n4. else executes only if the loop is not terminated by break.",
+        options: {
+          A: { hi: "केवल 1 और 2", en: "1 and 2 only" },
+          B: { hi: "केवल 3 और 4", en: "3 and 4 only" },
+          C: { hi: "केवल 1 और 4", en: "1 and 4 only" },
+          D: { hi: "केवल 2 और 3", en: "2 and 3 only" }
+        },
+        ans: "C",
+        exp: "Statements 1 and 4 are true. `else` is optional (2 is false), and `continue` skips to the next iteration while `break` exits the loop (3 is false)."
+      },
+      {
+        num: 19,
+        hi: "पायथन में रिकर्शन के बारे में कौन से कथन सही हैं ?\n1. रिकर्शन की गहराई डिफ़ॉल्ट रूप से सीमित होती है।\n2. पायथन द्वारा टेल रिकर्शन को अपने आप ऑप्टिमाइज़ किया जाता है।\n3. sys.setrecursionlimit() रिकर्शन की गहराई को बढ़ा सकता है।\n4. रिकर्सिव फ़ंक्शंस को उनके जैसे काम करने वाले इटरेटिव फ़ंक्शंस से बदला जा सकता है।",
+        en: "Which statements about recursion in Python are true ?\n1. Recursion depth is limited by default.\n2. Tail recursion is optimized by Python automatically.\n3. sys.setrecursionlimit() can increase recursion depth.\n4. Recursive functions can be replaced by iterative equivalents.",
+        options: {
+          A: { hi: "1, 2, 3, 4", en: "1, 2, 3, 4" },
+          B: { hi: "केवल 1, 2, 3", en: "1, 2, 3 only" },
+          C: { hi: "केवल 1, 3, 4", en: "1, 3, 4 only" },
+          D: { hi: "केवल 2, 4", en: "2, 4 only" }
+        },
+        ans: "C",
+        exp: "Python does NOT perform automatic tail-recursion optimization (2 is false). Statements 1, 3, and 4 are true."
+      },
+      {
+        num: 20,
+        hi: "इनमें से कौन सा कथन गलत है ?",
+        en: "Which of the following statements is FALSE ?",
+        options: {
+          A: { hi: "मॉड्यूल एक ऐसी फ़ाइल है जिसमें पायथन डेफ़िनिशन और स्टेटमेंट होते हैं।", en: "A module is a file containing Python definitions and statements." },
+          B: { hi: "जब किसी मॉड्यूल को इम्पोर्ट किया जाता है, तो __pycache__ में एक कम्पाइल की गई .pyc फ़ाइल बन सकती है।", en: "When a module is imported, a compiled .pyc file may be created in __pycache__." },
+          C: { hi: "हर मॉड्यूल का अपना ग्लोबल नेमस्पेस होता है।", en: "Each module has its own global namespace." },
+          D: { hi: "किसी मॉड्यूल के अंदर ग्लोबल के तौर पर घोषित वेरिएबल, उसे इम्पोर्ट करने वाले दूसरे मॉड्यूल में अपने आप ग्लोबल बन जाता है।", en: "A variable declared global inside a module automatically becomes global in another module that imports it." }
+        },
+        ans: "D",
+        exp: "A global variable in Python is global only to its own module's namespace, not automatically injected into another importing module's global namespace."
+      },
+      {
+        num: 21,
+        hi: "पायथन से जुड़े इन वाक्यों को सही (T) या गलत (F) के तौर पर चिह्नित करें :\n1. tell() फ़ंक्शन बाइट्स में फ़ाइल पॉइंटर की मौजूदा पोज़िशन बताता है।\n2. seek(0) पॉइंटर को फ़ाइल के अंत में ले जाता है।\n3. अगर फ़ाइल को \"w\" मोड में खोला जाए, तो write() फ़ाइल के कंटेंट को ओवरराइट कर देता है।\n4. \"a\" मोड में खोली गई फ़ाइलें मौजूदा कंटेंट को ट्रंकेट कर देती हैं।",
+        en: "Mark following statements related to Python as True (T) or False (F) :\n1. tell() function returns the current file pointer position in bytes.\n2. seek(0) moves the pointer to the end of the file.\n3. write() overwrites the content of a file if opened in \"w\" mode.\n4. Files opened in \"a\" mode truncate existing content.",
+        options: {
+          A: { hi: "1-T, 2-T, 3-T, 4-T", en: "1-T, 2-T, 3-T, 4-T" },
+          B: { hi: "1-F, 2-T, 3-T, 4-F", en: "1-F, 2-T, 3-T, 4-F" },
+          C: { hi: "1-T, 2-F, 3-T, 4-F", en: "1-T, 2-F, 3-T, 4-F" },
+          D: { hi: "1-T, 2-F, 3-F, 4-T", en: "1-T, 2-F, 3-F, 4-T" }
+        },
+        ans: "C",
+        exp: "1 is True; 2 is False (`seek(0)` moves to the beginning); 3 is True; 4 is False (`\"a\"` appends without truncating)."
+      },
+      {
+        num: 22,
+        hi: "फ़ाइल पॉइंटर की वर्तमान स्थिति को वापस पाने के लिए निम्नलिखित में से किस विधि का उपयोग किया जाता है ?",
+        en: "Which of the following methods is used to return the current position of a file pointer ?",
+        options: {
+          A: { hi: "pointer()", en: "pointer()" },
+          B: { hi: "tell()", en: "tell()" },
+          C: { hi: "seek()", en: "seek()" },
+          D: { hi: "position()", en: "position()" }
+        },
+        ans: "B",
+        exp: "`file.tell()` returns the current read/write position of the file pointer."
+      },
+      {
+        num: 23,
+        hi: "अभिकथन A : a = b = c = 5 तीनों वेरिएबल्स को 5 की वैल्यू देता है।\nकारण R : Python कई असाइनमेंट्स को बाएं से दाएं इवैल्यूएट करता है।",
+        en: "Assertion A : a = b = c = 5 assigns the value 5 to all three variables.\nReason R : Python evaluates multiple assignments from left to right.",
+        options: {
+          A: { hi: "A और R दोनों सही हैं, R, A की सही व्याख्या करता है", en: "A and R both true, R explains A" },
+          B: { hi: "A और R दोनों सही हैं, R, A की सही व्याख्या नहीं करता है", en: "A and R both true, R does not explain A" },
+          C: { hi: "A सही है, R गलत है", en: "A true, R false" },
+          D: { hi: "A गलत है, R सही है", en: "A false, R true" }
+        },
+        ans: "A",
+        exp: "In chained assignment `a = b = c = 5`, Python evaluates the expression 5 once and binds targets from left to right (`a`, then `b`, then `c`)."
+      },
+      {
+        num: 24,
+        hi: "प्रोग्राम डेवलपमेंट का कौन-सा चरण लॉजिकल गलतियों को हटाकर उसकी सही होने की पुष्टि करता है ?",
+        en: "Which stage of program development ensures correctness by removing logical errors ?",
+        options: {
+          A: { hi: "डॉक्यूमेंटेशन", en: "Documentation" },
+          B: { hi: "कम्पाइलेशन", en: "Compilation" },
+          C: { hi: "लिंकिंग", en: "Linking" },
+          D: { hi: "डीबगिंग", en: "Debugging" }
+        },
+        ans: "D",
+        exp: "Debugging is the systematic process of identifying, isolating, and fixing logical or runtime errors in a program."
+      },
+      {
+        num: 25,
+        hi: "निम्नलिखित कोड का आउटपुट क्या होगा ?",
+        en: "What will be the output of the following code ?",
+        code: "x = \"Python\"\nprint(x[1:4])",
+        options: {
+          A: { hi: "yth", en: "yth" },
+          B: { hi: "Pyt", en: "Pyt" },
+          C: { hi: "hon", en: "hon" },
+          D: { hi: "tho", en: "tho" }
+        },
+        ans: "A",
+        exp: "In \"Python\", index 1 is 'y', index 2 is 't', index 3 is 'h' (index 4 is excluded). Hence `x[1:4]` outputs `'yth'`."
+      },
+      {
+        num: 26,
+        hi: "निम्नलिखित में से कौन-से फ्लोचार्ट डिज़ाइन के मुख्य सिद्धांत हैं ?\na. मानकीकृत प्रतीकों का उपयोग\nb. स्पष्ट रूप से परिभाषित शुरुआत और अंत\nc. किसी भी एल्गोरिदम में लूप से बचना\nd. ऊपर से नीचे की ओर लॉजिकल फ्लो",
+        en: "Which of the following are key principles of flowchart design ?\na. Use of standardized symbols\nb. Clearly defined start and end\nc. Avoid loops in any algorithm\nd. Logical flow from top to bottom",
+        options: {
+          A: { hi: "केवल a और b", en: "a and b only" },
+          B: { hi: "केवल c और d", en: "c and d only" },
+          C: { hi: "केवल a, b और d", en: "a, b, and d only" },
+          D: { hi: "केवल a, b और c", en: "a, b, and c only" }
+        },
+        ans: "C",
+        exp: "Standard symbols, clear Start/Stop terminals, and top-to-bottom logical flow are core flowchart rules. Loops are completely valid in flowcharts."
+      },
+      {
+        num: 27,
+        hi: "इनमें से कौन सा कथन गलत है ?",
+        en: "Which of the following statements is FALSE ?",
+        options: {
+          A: { hi: "मॉड्यूल नेमस्पेस केवल एक बार, उसके पहली बार इम्पोर्ट होने के समय बनाया जाता है।", en: "A module namespace is created only once, at the time of its first import." },
+          B: { hi: "किसी मॉड्यूल को दोबारा इम्पोर्ट करने पर उसका कोड फिर से चलता है।", en: "Re-importing a module executes its code again." },
+          C: { hi: "importlib.reload() मॉड्यूल कोड को दोबारा चलाने के लिए फ़ोर्स कर सकता है।", en: "importlib.reload() can force re-execution of module code." },
+          D: { hi: "एल.ई.जी.बी. नियम वेरिएबल लुकअप और फ़ंक्शन लुकअप, दोनों पर लागू होता है।", en: "The LEGB rule applies both to variable lookup and to function lookup." }
+        },
+        ans: "B",
+        exp: "Python caches imported modules in `sys.modules`; re-importing an already loaded module does NOT execute its code again unless `importlib.reload()` is used."
+      },
+      {
+        num: 28,
+        hi: "अभिकथन A : पायथन में स्ट्रिंग्स इम्यूटेबल होती हैं।\nकारण R : एक बार स्ट्रिंग बन जाने के बाद, उसके कैरेक्टर्स को सीधे बदला नहीं जा सकता।",
+        en: "Assertion A : Strings in Python are immutable.\nReason R : Once a string is created, its characters cannot be modified directly.",
+        options: {
+          A: { hi: "A गलत है, R सही है", en: "A is false, R is true" },
+          B: { hi: "A सही है, R सही है, लेकिन R, A की व्याख्या नहीं करता है", en: "A is true, R is true, but R does not explain A" },
+          C: { hi: "A सही है, R गलत है", en: "A is true, R is false" },
+          D: { hi: "A सही है, R सही है, और R, A की व्याख्या करता है", en: "A is true, R is true, and R explains A" }
+        },
+        ans: "D",
+        exp: "Immutability means an object's state/characters cannot be changed in place after creation; therefore both A and R are true and R explains A."
+      },
+      {
+        num: 29,
+        hi: "फास्ट फूरियर ट्रांसफॉर्म की गणना करने के लिए किस नंपी फ़ंक्शन का उपयोग किया जाता है ?",
+        en: "Which NumPy function is used to compute the Fast Fourier Transform ?",
+        options: {
+          A: { hi: "np.fft.fft()", en: "np.fft.fft()" },
+          B: { hi: "np.fft()", en: "np.fft()" },
+          C: { hi: "np.transform()", en: "np.transform()" },
+          D: { hi: "np.fourier()", en: "np.fourier()" }
+        },
+        ans: "A",
+        exp: "`numpy.fft.fft()` (commonly `np.fft.fft()`) computes the one-dimensional discrete Fourier Transform."
+      },
+      {
+        num: 30,
+        hi: "पायथन फ़ंक्शंस के बारे में इनमें से कौन-सी बात सही नहीं है ?",
+        en: "Which of the following is not true about Python functions ?",
+        options: {
+          A: { hi: "फ़ंक्शंस को आर्ग्युमेंट्स के तौर पर पास नहीं किया जा सकता", en: "Functions cannot be passed as arguments" },
+          B: { hi: "फ़ंक्शंस को नेस्ट किया जा सकता है", en: "Functions can be nested" },
+          C: { hi: "फ़ंक्शंस, फ़ंक्शंस को रिटर्न कर सकते हैं", en: "Functions can return functions" },
+          D: { hi: "फ़ंक्शंस फर्स्ट-क्लास ऑब्जेक्ट्स होते हैं", en: "Functions are first-class objects" }
+        },
+        ans: "A",
+        exp: "Python functions are first-class objects, meaning they CAN be passed as arguments to other functions, nested, and returned."
+      },
+      {
+        num: 31,
+        hi: "पायथन में seek() फ़ंक्शन के बारे में इनमें से कौन सी बातें सही हैं ?\n1. seek(0) पॉइंटर को फ़ाइल की शुरुआत में सेट करता है\n2. seek(5) पॉइंटर को शुरुआत से 5वें कैरेक्टर पर सेट करता है\n3. seek(-1) टेक्स्ट मोड में पीछे की ओर जाने के लिए मान्य है\n4. seek(0, 2) पॉइंटर को फ़ाइल के अंत में ले जाता है",
+        en: "Which of the following are true about seek() function in Python ?\n1. seek(0) sets pointer to file beginning\n2. seek(5) sets pointer to 5th character from beginning\n3. seek(-1) is valid for moving backwards in text mode\n4. seek(0, 2) moves pointer to the end of the file",
+        options: {
+          A: { hi: "केवल 1, 2", en: "1, 2 only" },
+          B: { hi: "केवल 3, 4", en: "3, 4 only" },
+          C: { hi: "केवल 1, 2, 4", en: "1, 2, 4 only" },
+          D: { hi: "केवल 2, 3, 4", en: "2, 3, 4 only" }
+        },
+        ans: "C",
+        exp: "In Python 3 text mode, negative or non-zero relative offsets from current/end positions raise `UnsupportedOperation`. Statements 1, 2, and 4 are valid."
+      },
+      {
+        num: 32,
+        hi: "निम्नलिखित में से पायथन मुख्य रूप से किस प्रोग्रामिंग पैराडाइम को सपोर्ट करता है ?",
+        en: "Which among the following programming paradigms does Python primarily support ?",
+        options: {
+          A: { hi: "प्रोसीजरल, ऑब्जेक्ट-ओरिएंटेड, फंक्शनल", en: "Procedural, Object-Oriented, Functional" },
+          B: { hi: "केवल मशीन-लेवल", en: "Machine-level only" },
+          C: { hi: "केवल स्ट्रक्चर्ड", en: "Structured only" },
+          D: { hi: "केवल डिक्लेरेटिव", en: "Declarative only" }
+        },
+        ans: "A",
+        exp: "Python is a multi-paradigm language supporting Procedural, Object-Oriented, and Functional programming styles."
+      },
+      {
+        num: 33,
+        hi: "पायथन का कौन-सा बिल्ट-इन डेटा टाइप यूनिक और अनऑर्डर्ड, दोनों तरह के एलीमेंट्स को स्टोर कर सकता है ?",
+        en: "Which Python built-in data type can store both unique and unordered elements ?",
+        options: {
+          A: { hi: "ट्यूपल", en: "Tuple" },
+          B: { hi: "सेट", en: "Set" },
+          C: { hi: "डिक्शनरी", en: "Dictionary" },
+          D: { hi: "लिस्ट", en: "List" }
+        },
+        ans: "B",
+        exp: "A Python `set` is an unordered collection of unique (non-duplicate) elements."
+      },
+      {
+        num: 34,
+        hi: "पायथन में इंटीजर लिटरल्स का डिफ़ॉल्ट बेस _________ है।",
+        en: "The default base of integer literals in Python is :",
+        options: {
+          A: { hi: "डेसिमल", en: "Decimal" },
+          B: { hi: "हेक्साडेसिमल", en: "Hexadecimal" },
+          C: { hi: "ऑक्टल", en: "Octal" },
+          D: { hi: "बाइनरी", en: "Binary" }
+        },
+        ans: "A",
+        exp: "Without prefixes like `0b`, `0o`, or `0x`, integer literals in Python default to base 10 (Decimal)."
+      },
+      {
+        num: 39,
+        hi: "क्या प्रिंट होगा ?",
+        en: "What will be printed ?",
+        code: "x = [1, 2, 3]\ny = np.asarray(x)\nx[0] = 100\nprint(y[0])",
+        options: {
+          A: { hi: "Error", en: "Error" },
+          B: { hi: "100", en: "100" },
+          C: { hi: "1", en: "1" },
+          D: { hi: "1000", en: "1000" }
+        },
+        ans: "C",
+        exp: "Since `x` is a standard Python list (not an ndarray), `np.asarray(x)` creates a new NumPy array in memory. Modifying `x[0]` does not affect `y[0]`, which stays 1."
+      },
+      {
+        num: 40,
+        hi: "एल्गोरिदम डिज़ाइन में, किसी संख्या n के फैक्टोरियल को पुनरावर्ती रूप से _________ के रूप में परिभाषित किया जा सकता है।",
+        en: "In algorithm design, the factorial of a number n can be defined recursively as :",
+        options: {
+          A: { hi: "n! = n × (n - 1)!", en: "n! = n × (n - 1)!" },
+          B: { hi: "n! = n + (n - 1)!", en: "n! = n + (n - 1)!" },
+          C: { hi: "n! = n + (n - 1)!", en: "n! = n + (n - 1)!" },
+          D: { hi: "n! = (n - 1) × (n - 2)!", en: "n! = (n - 1) × (n - 2)!" }
+        },
+        ans: "A",
+        exp: "The recursive recurrence relation for factorial is n! = n × (n - 1)! with base case 0! = 1."
+      },
+      {
+        num: 41,
+        hi: "इन-बिल्ट पायथन डेटाटाइप्स को उनके उदाहरणों से मिलाएँ :",
+        en: "Match the built-in Python datatypes with their examples :",
+        table: {
+          headersHi: ["डाटाटाइप", "उदाहरण"],
+          headersEn: ["Datatype", "Example"],
+          rows: [
+            { col1Hi: "a. इंटीजर", col1En: "a. Integer", col2: "1. {'a','b','c'}" },
+            { col1Hi: "b. स्ट्रिंग", col1En: "b. String", col2: "2. 3+4j" },
+            { col1Hi: "c. कॉम्प्लेक्स नंबर", col1En: "c. Complex Number", col2: "3. 2025" },
+            { col1Hi: "d. सेट", col1En: "d. Set", col2: "4. \"OpenAI\"" }
+          ]
+        },
+        options: {
+          A: { hi: "a-1, b-2, c-3, d-4", en: "a-1, b-2, c-3, d-4" },
+          B: { hi: "a-3, b-1, c-2, d-4", en: "a-3, b-1, c-2, d-4" },
+          C: { hi: "a-3, b-4, c-2, d-1", en: "a-3, b-4, c-2, d-1" },
+          D: { hi: "a-4, b-1, c-2, d-3", en: "a-4, b-1, c-2, d-3" }
+        },
+        ans: "C",
+        exp: "Integer → 2025 (3), String → \"OpenAI\" (4), Complex Number → 3+4j (2), Set → {'a','b','c'} (1)."
+      },
+      {
+        num: 42,
+        hi: "यूज़र से स्ट्रिंग के रूप में इनपुट लेने के लिए किस फ़ंक्शन का इस्तेमाल किया जाता है ?",
+        en: "Which function is used to accept input from the user as a string ?",
+        options: {
+          A: { hi: "eval()", en: "eval()" },
+          B: { hi: "raw_input() (in Python 3)", en: "raw_input() (in Python 3)" },
+          C: { hi: "str()", en: "str()" },
+          D: { hi: "input()", en: "input()" }
+        },
+        ans: "D",
+        exp: "In Python 3, `input()` always reads user input from standard input and returns it as a `str`."
+      },
+      {
+        num: 43,
+        hi: "अभिकथन A : पायथन में एक फ़ंक्शन कई वैल्यूज़ रिटर्न कर सकता है।\nकारण R : पायथन कई रिटर्न वैल्यूज़ को अपने-आप एक लिस्ट में पैक कर देता है।",
+        en: "Assertion A : A function in Python can return multiple values.\nReason R : Python implicitly packs multiple return values into a list.",
+        options: {
+          A: { hi: "A सही है, R सही है, और R सही स्पष्टीकरण है", en: "A is true, R is true, and R is correct explanation" },
+          B: { hi: "A सही है, R सही है, लेकिन R सही स्पष्टीकरण नहीं है", en: "A is true, R is true, but R is not correct explanation" },
+          C: { hi: "A सही है, R गलत है", en: "A is true, R is false" },
+          D: { hi: "A गलत है, R सही है", en: "A is false, R is true" }
+        },
+        ans: "C",
+        exp: "A function can return multiple comma-separated values (A is true), but Python packs them into a **tuple**, not a list (R is false)."
+      },
+      {
+        num: 44,
+        hi: "पायथन कीवर्ड्स को उनके स्कोप के उपयोग से मिलाएँ :",
+        en: "Match Python keywords with their scope usage :",
+        table: {
+          headersHi: ["कीवर्ड्स", "स्कोप"],
+          headersEn: ["Keywords", "Scope"],
+          rows: [
+            { col1Hi: "a. global", col1En: "a. global", col2Hi: "1. एनक्लोज़िंग नॉन-ग्लोबल वेरिएबल्स को एक्सेस/मॉडिफाई करता है", col2En: "1. Access/modifies enclosing non-global variables" },
+            { col1Hi: "b. nonlocal", col1En: "b. nonlocal", col2Hi: "2. सभी फ़ंक्शन्स के बाहर घोषित वेरिएबल्स को एक्सेस/मॉडिफाई करता है", col2En: "2. Access/modifies variables declared outside all functions" },
+            { col1Hi: "c. locals()", col1En: "c. locals()", col2Hi: "3. करंट फ़ंक्शन स्कोप की डिक्शनरी रिटर्न करता है", col2En: "3. Returns dictionary of current function scope" },
+            { col1Hi: "d. globals()", col1En: "d. globals()", col2Hi: "4. करंट ग्लोबल स्कोप की डिक्शनरी रिटर्न करता है", col2En: "4. Returns dictionary of current global scope" }
+          ]
+        },
+        options: {
+          A: { hi: "a-2, b-1, c-3, d-4", en: "a-2, b-1, c-3, d-4" },
+          B: { hi: "a-1, b-2, c-3, d-4", en: "a-1, b-2, c-3, d-4" },
+          C: { hi: "a-2, b-3, c-1, d-4", en: "a-2, b-3, c-1, d-4" },
+          D: { hi: "a-4, b-3, c-1, d-2", en: "a-4, b-3, c-1, d-2" }
+        },
+        ans: "A",
+        exp: "global → 2, nonlocal → 1, locals() → 3, globals() → 4."
+      },
+      {
+        num: 45,
+        hi: "np.asarray() क्या करता है ?",
+        en: "What does np.asarray() do ?",
+        options: {
+          A: { hi: "हमेशा डेटा की एक कॉपी बनाता है", en: "Always creates a copy of data" },
+          B: { hi: "अगर संभव हो तो बिना कॉपी किए इनपुट को ऐरे में बदलता है", en: "Converts input to an array without copying if possible" },
+          C: { hi: "ऐरे को लिस्ट में बदलता है", en: "Converts array to list" },
+          D: { hi: "एक खाली ऐरे बनाता है", en: "Creates an empty array" }
+        },
+        ans: "B",
+        exp: "Unlike `np.array()` (which copies by default), `np.asarray()` avoids copying if the input is already a matching ndarray."
+      },
+      {
+        num: 46,
+        hi: "ट्यूपल पर लीनियर सर्च के बारे में कौन सा कथन सही है ?",
+        en: "Which statement about linear search on a tuple is TRUE ?",
+        options: {
+          A: { hi: "ट्यूपल को सर्च नहीं किया जा सकता", en: "Tuples cannot be searched" },
+          B: { hi: "लीनियर सर्च केवल लिस्ट पर काम करता है", en: "Linear search works only on lists" },
+          C: { hi: "लीनियर सर्च लिस्ट और ट्यूपल दोनों पर एक ही तरह से काम करता है", en: "Linear search works the same on lists and tuples" },
+          D: { hi: "ट्यूपल को लिस्ट में बदलना ज़रूरी है", en: "Tuples must be converted to lists" }
+        },
+        ans: "C",
+        exp: "Linear search only reads elements sequentially without modifying them, so it works identically on lists and tuples."
+      },
+      {
+        num: 47,
+        hi: "फ्लोचार्ट के प्रतीकों को उनके अर्थ से मिलाएँ :",
+        en: "Match the flowchart symbols with their meaning :",
+        table: {
+          headersHi: ["प्रतीक", "अर्थ"],
+          headersEn: ["Symbol", "Meaning"],
+          rows: [
+            { col1Hi: "1. अंडाकार", col1En: "1. Oval", col2Hi: "a. इनपुट/आउटपुट", col2En: "a. Input/Output" },
+            { col1Hi: "2. समांतर चतुर्भुज", col1En: "2. Parallelogram", col2Hi: "b. डीसीजन", col2En: "b. Decision" },
+            { col1Hi: "3. डायमंड", col1En: "3. Diamond", col2Hi: "c. स्टार्ट/एंड", col2En: "c. Start/End" },
+            { col1Hi: "4. आयत", col1En: "4. Rectangle", col2Hi: "d. प्रोसेस", col2En: "d. Process" }
+          ]
+        },
+        options: {
+          A: { hi: "1-a, 2-c, 3-b, 4-d", en: "1-a, 2-c, 3-b, 4-d" },
+          B: { hi: "1-c, 2-a, 3-b, 4-d", en: "1-c, 2-a, 3-b, 4-d" },
+          C: { hi: "1-c, 2-d, 3-a, 4-b", en: "1-c, 2-d, 3-a, 4-b" },
+          D: { hi: "1-b, 2-a, 3-d, 4-c", en: "1-b, 2-a, 3-d, 4-c" }
+        },
+        ans: "B",
+        exp: "Oval → Start/End (c), Parallelogram → Input/Output (a), Diamond → Decision (b), Rectangle → Process (d)."
+      },
+      {
+        num: 48,
+        hi: "नंपी डीटाइप के बारे में इनमें से कौन सा कथन गलत है ?",
+        en: "Which of the following statements is FALSE about NumPy dtype ?",
+        options: {
+          A: { hi: "डीटाइप यह तय करता है कि ऐरे में किस तरह के एलिमेंट्स स्टोर होंगे।", en: "dtype determines the kind of elements stored in array." },
+          B: { hi: "ऐरे बनाते समय डीटाइप को साफ़ तौर पर बताया जा सकता है।", en: "dtype can be explicitly specified during array creation." },
+          C: { hi: "एक बार ऐरे बन जाने के बाद डीटाइप को बदला नहीं जा सकता।", en: "dtype cannot be changed once array is created." },
+          D: { hi: "डीटाइप ऐरे एलिमेंट्स के मेमोरी साइज़ पर असर डालता है।", en: "dtype affects the memory size of array elements." }
+        },
+        ans: "C",
+        exp: "Statement C is false because you can convert/cast the dtype of an existing NumPy array using the `.astype()` method."
+      },
+      {
+        num: 49,
+        hi: "एक छात्र निम्नलिखित पायथन कोड लिखता है। आउटपुट क्या होगा ?",
+        en: "A student writes the following Python code. What will be the output ?",
+        code: "x = 10\ny = 10.0\nprint(x == y, x is y)",
+        options: {
+          A: { hi: "True True", en: "True True" },
+          B: { hi: "True False", en: "True False" },
+          C: { hi: "False True", en: "False True" },
+          D: { hi: "False False", en: "False False" }
+        },
+        ans: "B",
+        exp: "`x == y` is `True` because 10 and 10.0 have equal numeric value, whereas `x is y` is `False` because `int` and `float` are distinct objects in memory."
+      },
+      {
+        num: 50,
+        hi: "जब कोई सबक्लास अपने सुपरक्लास के किसी मेथड को रीडिफाइन करता है, तो ओ.ओ.पी. का कौन सा सिद्धांत सबसे अच्छी तरह प्रदर्शित होता है ?",
+        en: "Which principle of OOP is best demonstrated when a subclass redefines a method from its superclass ?",
+        options: {
+          A: { hi: "पॉलीमॉर्फिज़्म", en: "Polymorphism" },
+          B: { hi: "इनहेरिटेंस", en: "Inheritance" },
+          C: { hi: "एनकैप्सुलेशन", en: "Encapsulation" },
+          D: { hi: "एब्स्ट्रैक्शन", en: "Abstraction" }
+        },
+        ans: "A",
+        exp: "Method overriding (redefining a parent class method in a child class) is a classic example of runtime Polymorphism."
+      },
+      {
+        num: 51,
+        hi: "नीचे दिए गए कथनों को सही (T) या गलत (F) के रूप में चिह्नित करें।\n1. हाई-लेवल प्रोग्रामिंग भाषाएँ सीधे सी.पी.यू. द्वारा निष्पादित की जाती हैं।\n2. कम्पाइलेशन, प्रोग्राम के निष्पादन से पहले पूरे प्रोग्राम को मशीन कोड में बदल देता है।\n3. टेस्टिंग यह सुनिश्चित करती है कि प्रोग्राम उपयोगकर्ता की आवश्यकताओं को पूरा करता है।\n4. डीबगिंग, त्रुटियों का पता लगाने और उन्हें ठीक करने की प्रक्रिया है।",
+        en: "Mark the following statements as True (T) or False (F).\n1. High-level programming languages are directly executed by the CPU.\n2. Compilation translates the entire program into machine code before execution.\n3. Testing ensures that the program meets user requirements.\n4. Debugging is the process of locating and correcting errors.",
+        options: {
+          A: { hi: "1-F, 2-T, 3-T, 4-F", en: "1-F, 2-T, 3-T, 4-F" },
+          B: { hi: "1-F, 2-T, 3-T, 4-T", en: "1-F, 2-T, 3-T, 4-T" },
+          C: { hi: "1-T, 2-F, 3-T, 4-T", en: "1-T, 2-F, 3-T, 4-T" },
+          D: { hi: "1-T, 2-T, 3-F, 4-T", en: "1-T, 2-T, 3-F, 4-T" }
+        },
+        ans: "B",
+        exp: "CPUs only execute machine code directly, so statement 1 is False. Statements 2, 3, and 4 are True."
+      },
+      {
+        num: 52,
+        hi: "कौन से एल्गोरिदम निर्णय-आधारित प्रोसेसिंग के उदाहरण हैं ?\na. एक ऐरे में सबसे बड़ी संख्या ज्ञात करना\nb. मुद्रा का रूपांतरण\nc. अभाज्य संख्या की जाँच\nd. दो वेरिएबल्स को आपस में बदलना",
+        en: "Which algorithms are examples of decision-based processing ?\na. Find the largest number in an array\nb. Conversion of currency\nc. Prime number testing\nd. Exchanging two variables",
+        options: {
+          A: { hi: "केवल a, d", en: "a, d only" },
+          B: { hi: "केवल b, c", en: "b, c only" },
+          C: { hi: "केवल a, c", en: "a, c only" },
+          D: { hi: "केवल b, d", en: "b, d only" }
+        },
+        ans: "C",
+        exp: "Finding the maximum element (`if x > max`) and testing primality (`if n % i == 0`) rely on conditional branching (decision-based processing)."
+      },
+      {
+        num: 53,
+        hi: "पायथन में स्ट्रिंग फ़ंक्शन को उसके उद्देश्य से मिलाएँ :",
+        en: "Match the string function in Python with its purpose :",
+        table: {
+          headersHi: ["फ़ंक्शन", "उद्देश्य"],
+          headersEn: ["Function", "Purpose"],
+          rows: [
+            { col1Hi: "a. find()", col1En: "a. find()", col2Hi: "1. सेपरेटर के आस-पास स्ट्रिंग को 3 हिस्सों में बाँटता है", col2En: "1. Splits string into 3 parts around a separator" },
+            { col1Hi: "b. title()", col1En: "b. title()", col2Hi: "2. सबस्ट्रिंग का इंडेक्स ढूँढता है", col2En: "2. Finds the index of substring" },
+            { col1Hi: "c. replace()", col1En: "c. replace()", col2Hi: "3. हर शब्द के पहले अक्षर को अपरकेस में बदलता है", col2En: "3. Converts first character of each word to uppercase" },
+            { col1Hi: "d. partition()", col1En: "d. partition()", col2Hi: "4. सबस्ट्रिंग की जगह दूसरी चीज़ लगाता है", col2En: "4. Substitutes occurrences of substring" }
+          ]
+        },
+        options: {
+          A: { hi: "a-2, b-3, c-4, d-1", en: "a-2, b-3, c-4, d-1" },
+          B: { hi: "a-3, b-2, c-1, d-4", en: "a-3, b-2, c-1, d-4" },
+          C: { hi: "a-4, b-1, c-2, d-3", en: "a-4, b-1, c-2, d-3" },
+          D: { hi: "a-1, b-2, c-3, d-4", en: "a-1, b-2, c-3, d-4" }
+        },
+        ans: "A",
+        exp: "find() → 2, title() → 3, replace() → 4, partition() → 1."
+      },
+      {
+        num: 54,
+        hi: "अगर arr = np.array([1,2,3,4]) है, तो arr.shape क्या रिटर्न करेगा ?",
+        en: "If arr = np.array([1,2,3,4]), what will arr.shape return ?",
+        options: {
+          A: { hi: "4", en: "4" },
+          B: { hi: "(4,1)", en: "(4,1)" },
+          C: { hi: "(1,4)", en: "(1,4)" },
+          D: { hi: "(4,)", en: "(4,)" }
+        },
+        ans: "D",
+        exp: "`[1, 2, 3, 4]` is a 1-dimensional NumPy array with 4 elements, so its `.shape` tuple is `(4,)`."
+      },
+      {
+        num: 55,
+        hi: "निम्नलिखित में से कौन एक प्रोग्राम की पठनीयता और रखरखाव सुनिश्चित करता है ?",
+        en: "Which of the following ensures readability and maintenance of a program ?",
+        options: {
+          A: { hi: "डॉक्यूमेंटेशन", en: "Documentation" },
+          B: { hi: "डीबगिंग", en: "Debugging" },
+          C: { hi: "एल्गोरिदम", en: "Algorithm" },
+          D: { hi: "फ्लोचार्ट", en: "Flowchart" }
+        },
+        ans: "A",
+        exp: "Proper documentation (comments, docstrings, user/technical manuals) ensures code readability and long-term maintainability."
+      },
+      {
+        num: 56,
+        hi: "नीचे दिए गए वाक्यों को सही (T) या गलत (F) के रूप में चिह्नित करें :\n1. पायथन में, x // y हमेशा एक फ्लोट रिटर्न करता है।\n2. x ^ y लॉजिकल XOR ऑपरेशन करता है।\n3. व्हाइल लूप में एल्स ब्लॉक तभी चलता है जब लूप बिना ब्रेक के पूरा हो जाता है।\n4. कंटिन्यू स्टेटमेंट लूप को तुरंत खत्म कर देता है।",
+        en: "Mark the following statements as True (T) or False (F) :\n1. In Python, x // y always returns a float.\n2. x ^ y performs logical XOR.\n3. The else block in while executes only if the loop completes without break.\n4. continue statement ends the loop immediately.",
+        options: {
+          A: { hi: "1-T, 2-F, 3-T, 4-F", en: "1-T, 2-F, 3-T, 4-F" },
+          B: { hi: "1-F, 2-T, 3-F, 4-F", en: "1-F, 2-T, 3-F, 4-F" },
+          C: { hi: "1-T, 2-F, 3-T, 4-T", en: "1-T, 2-F, 3-T, 4-T" },
+          D: { hi: "1-F, 2-F, 3-T, 4-F", en: "1-F, 2-F, 3-T, 4-F" }
+        },
+        ans: "D",
+        exp: "1 is False (`//` returns `int` when both operands are `int`); 2 is False (`^` is **bitwise** XOR); 3 is True; 4 is False (`break` ends the loop)."
+      },
+      {
+        num: 57,
+        hi: "निम्नलिखित में से कौन-से मान्य पायथन स्ट्रिंग ऑपरेशन हैं ?\n1. \"AI\" * 3 → 'AIAIAI'\n2. \"AI\" - 'I' → 'A'\n3. \"AI\" + 'ML' → 'AIML'\n4. \"AI\"[1] → 'I'",
+        en: "Which of the following are valid Python string operations ?\n1. \"AI\" * 3 → 'AIAIAI'\n2. \"AI\" - 'I' → 'A'\n3. \"AI\" + 'ML' → 'AIML'\n4. \"AI\"[1] → 'I'",
+        options: {
+          A: { hi: "केवल 1, 2, 3", en: "1, 2, 3 only" },
+          B: { hi: "केवल 1, 3, 4", en: "1, 3, 4 only" },
+          C: { hi: "केवल 2, 3, 4", en: "2, 3, 4 only" },
+          D: { hi: "केवल 1 और 4", en: "1 and 4 only" }
+        },
+        ans: "B",
+        exp: "String repetition (`*`), concatenation (`+`), and indexing (`[]`) are valid (1, 3, 4). String subtraction (`-`) raises a `TypeError` (2 is invalid)."
+      },
+      {
+        num: 58,
+        hi: "अभिकथन A : पायथन में लिस्ट म्यूटेबल होती हैं, जबकि ट्यूपल्स इम्यूटेबल होते हैं।\nकारण R : ट्यूपल्स कंटिगुअस मेमोरी में स्टोर होते हैं, जबकि लिस्ट लिंक्ड-लिस्ट के तरीके से स्टोर होती हैं।",
+        en: "Assertion A : Lists in Python are mutable, while tuples are immutable.\nReason R : Tuples are stored in contiguous memory, while lists are stored in linked-list fashion.",
+        options: {
+          A: { hi: "A गलत, R सही", en: "A false, R true" },
+          B: { hi: "A सही, R गलत", en: "A true, R false" },
+          C: { hi: "A और R दोनों सही, R सही स्पष्टीकरण नहीं है", en: "A and R both true, R is NOT correct explanation" },
+          D: { hi: "A और R दोनों सही, R सही स्पष्टीकरण है", en: "A and R both true, R is correct explanation" }
+        },
+        ans: "B",
+        exp: "Assertion A is true, while Reason R is false because CPython lists are actually implemented as contiguous dynamic arrays of object pointers, not linked lists."
+      },
+      {
+        num: 59,
+        hi: "निम्नलिखित में से कौन सा तरीका पायथन लिस्ट की शैलो कॉपी रिटर्न करता है ?",
+        en: "Which of the following methods returns a shallow copy of a Python list ?",
+        options: {
+          A: { hi: "list.clone()", en: "list.clone()" },
+          B: { hi: "deepcopy()", en: "deepcopy()" },
+          C: { hi: "clone()", en: "clone()" },
+          D: { hi: "list.copy()", en: "list.copy()" }
+        },
+        ans: "D",
+        exp: "The built-in `list.copy()` method returns a shallow copy of the list."
+      },
+      {
+        num: 60,
+        hi: "इनमें से कौन सा कथन गलत है ?",
+        en: "Which of the following statements is FALSE ?",
+        options: {
+          A: { hi: "ग्लोबल कीवर्ड मौजूदा फ़ंक्शन के बाहर घोषित वेरिएबल में बदलाव करने की सुविधा देता है।", en: "The global keyword allows modification of a variable declared outside the current function." },
+          B: { hi: "नॉनलोकल कीवर्ड का उपयोग ऐसे वेरिएबल में बदलाव करने के लिए किया जा सकता है जो एनक्लोज़िंग स्कोप में हों, लेकिन ग्लोबल स्कोप में न हों।", en: "The nonlocal keyword can be used to modify variables in enclosing but non-global scopes." },
+          C: { hi: "नेस्टेड फ़ंक्शन के अंदर ग्लोबल का उपयोग करने पर हमेशा सबसे करीबी एनक्लोज़िंग फ़ंक्शन स्कोप पर असर पड़ेगा।", en: "Using global inside nested functions will always affect the nearest enclosing function scope." },
+          D: { hi: "abs() जैसे बिल्ट-इन फ़ंक्शन को ग्लोबल स्कोप में फिर से परिभाषित करके ओवरराइड किया जा सकता है।", en: "Built-in functions like abs() can be overridden by redefining them in global scope." }
+        },
+        ans: "C",
+        exp: "Statement C is false: `global` binds to the **module-level global scope**, bypassing enclosing function scopes (which require `nonlocal`)."
+      },
+      {
+        num: 61,
+        hi: "अभिकथन A : यदि दो मॉड्यूल एक ही नाम वाले वेरिएबल को परिभाषित करते हैं, तो एक साथ इम्पोर्ट किए जाने पर उनमें कोई टकराव नहीं होता है।\nकारण R : प्रत्येक मॉड्यूल अपना अलग ग्लोबल नेमस्पेस बनाए रखता है।",
+        en: "Assertion A : If two modules define a variable with the same name, they do not conflict when imported together.\nReason R : Each module maintains its own separate global namespace.",
+        options: {
+          A: { hi: "A और R दोनों सही हैं, और R सही व्याख्या है", en: "Both A and R are true, and R is correct explanation" },
+          B: { hi: "A और R दोनों सही हैं, लेकिन R सही व्याख्या नहीं है", en: "Both A and R are true, but R is not correct explanation" },
+          C: { hi: "A सही है, R गलत है", en: "A is true, R is false" },
+          D: { hi: "A गलत है, R सही है", en: "A is false, R is true" }
+        },
+        ans: "A",
+        exp: "Each imported module has its own isolated namespace (`mod1.x` vs `mod2.x`), preventing name collisions."
+      },
+      {
+        num: 62,
+        hi: "पायथन के open() फ़ंक्शन में डिफ़ॉल्ट फ़ाइल ओपनिंग मोड क्या है ?",
+        en: "What is the default file opening mode in Python's open() function ?",
+        options: {
+          A: { hi: "w", en: "w" },
+          B: { hi: "a", en: "a" },
+          C: { hi: "rb", en: "rb" },
+          D: { hi: "r", en: "r" }
+        },
+        ans: "D",
+        exp: "By default, `open(filename)` opens a file in `'r'` (read-only text) mode."
+      },
+      {
+        num: 63,
+        hi: "नीचे दिए गए कोड का आउटपुट _________ होगा।",
+        en: "The output of the following code will be :",
+        code: "x = {1, 2, 3}\ny = {2, 3, 4}\nprint(x ^ y)",
+        options: {
+          A: { hi: "{1, 4}", en: "{1, 4}" },
+          B: { hi: "{1, 2, 3, 4}", en: "{1, 2, 3, 4}" },
+          C: { hi: "{2, 3}", en: "{2, 3}" },
+          D: { hi: "{}", en: "{}" }
+        },
+        ans: "A",
+        exp: "The `^` operator on sets computes the **symmetric difference** (elements in either `x` or `y`, but not both), giving `{1, 4}`."
+      },
+      {
+        num: 64,
+        hi: "यूक्लिडियन एल्गोरिदम का उपयोग करके 48 और 18 का जी.सी.डी. ज्ञात करने के लिए कितने पुनरावर्ती चरणों की आवश्यकता होती है ?",
+        en: "The GCD of 48 and 18 using Euclidean Algorithm requires how many recursive steps ?",
+        options: {
+          A: { hi: "4", en: "4" },
+          B: { hi: "1", en: "1" },
+          C: { hi: "2", en: "2" },
+          D: { hi: "3", en: "3" }
+        },
+        ans: "D",
+        exp: "gcd(48, 18) → Step 1: gcd(18, 12) → Step 2: gcd(12, 6) → Step 3: gcd(6, 0) returns 6. Total = 3 recursive steps."
+      },
+      {
+        num: 65,
+        hi: "अभिकथन A : पायथन को एक इंटरप्रिटेड भाषा माना जाता है।\nकारण R : पायथन कोड को पहले बाइटकोड में कंपाइल किया जाता है, जिसे बाद में पायथन वर्चुअल मशीन (पी.वी.एम.) द्वारा निष्पादित किया जाता है।",
+        en: "Assertion A : Python is considered an interpreted language.\nReason R : Python code is first compiled into bytecode, which is then executed by the Python Virtual Machine (PVM).",
+        options: {
+          A: { hi: "A गलत है, R सही है", en: "A is false, R is true" },
+          B: { hi: "A और R दोनों सही हैं, लेकिन R, A की सही व्याख्या नहीं है", en: "Both A and R are true, but R is NOT the correct explanation of A" },
+          C: { hi: "A सही है, R गलत है", en: "A is true, R is false" },
+          D: { hi: "A और R दोनों सही हैं, और R, A की सही व्याख्या है", en: "Both A and R are true, and R is the correct explanation of A" }
+        },
+        ans: "D",
+        exp: "Python source code is compiled internally into platform-independent bytecode and then interpreted line-by-line by the PVM."
+      },
+      {
+        num: 66,
+        hi: "निम्नलिखित पायथन कोड का आउटपुट क्या होगा ?",
+        en: "What is the output of following Python code ?",
+        code: "x = 0\nfor i in range(1, 4):\n    if i % 2 == 0:\n        break\n    x += i\nelse:\n    x += 10\nprint(x)",
+        options: {
+          A: { hi: "0", en: "0" },
+          B: { hi: "1", en: "1" },
+          C: { hi: "11", en: "11" },
+          D: { hi: "3", en: "3" }
+        },
+        ans: "B",
+        exp: "When `i = 1`, `x` becomes `1`. When `i = 2`, `i % 2 == 0` is True so `break` terminates the loop, skipping the `else` block. Output is `1`."
+      },
+      {
+        num: 67,
+        hi: "नंपी क्रिएशन फ़ंक्शन को उसके उद्देश्य से मिलाएँ :",
+        en: "Match the NumPy creation function with its purpose :",
+        table: {
+          headersHi: ["फ़ंक्शन", "उद्देश्य"],
+          headersEn: ["Function", "Purpose"],
+          rows: [
+            { col1Hi: "a. np.zeros((2,2))", col1En: "a. np.zeros((2,2))", col2Hi: "1. रेंज में समान दूरी पर वैल्यू बनाता है", col2En: "1. Creates evenly spaced values in range" },
+            { col1Hi: "b. np.ones((3,))", col1En: "b. np.ones((3,))", col2Hi: "2. '1' से भरा हुआ ऐरे बनाता है", col2En: "2. Creates an array filled with ones" },
+            { col1Hi: "c. np.arange(0,10,2)", col1En: "c. np.arange(0,10,2)", col2Hi: "3. '0' से भरा हुआ 2x2 ऐरे बनाता है", col2En: "3. Creates a 2x2 array filled with 0" },
+            { col1Hi: "d. np.linspace(0,1,5)", col1En: "d. np.linspace(0,1,5)", col2Hi: "4. दो एंडपॉइंट्स के बीच समान दूरी पर वैल्यू बनाता है", col2En: "4. Creates equally spaced values between two endpoints" }
+          ]
+        },
+        options: {
+          A: { hi: "a-3, b-2, c-1, d-4", en: "a-3, b-2, c-1, d-4" },
+          B: { hi: "a-2, b-3, c-4, d-1", en: "a-2, b-3, c-4, d-1" },
+          C: { hi: "a-3, b-2, c-4, d-1", en: "a-3, b-2, c-4, d-1" },
+          D: { hi: "a-4, b-1, c-2, d-3", en: "a-4, b-1, c-2, d-3" }
+        },
+        ans: "A",
+        exp: "zeros((2,2)) → 3, ones((3,)) → 2, arange(0,10,2) → 1, linspace(0,1,5) → 4."
+      },
+      {
+        num: 68,
+        hi: "write() और writelines() के बारे में कौन सा कथन सही है ?",
+        en: "Which statement about write() and writelines() is TRUE ?",
+        options: {
+          A: { hi: "writelines() अपने आप न्यूलाइन कैरेक्टर जोड़ता है", en: "writelines() automatically adds newline characters" },
+          B: { hi: "write() एक साथ कई स्ट्रिंग राइट कर सकता है", en: "write() can write multiple strings at once" },
+          C: { hi: "writelines() स्ट्रिंग की लिस्ट को ठीक वैसे ही राइट करता है जैसे वह दी गई है", en: "writelines() writes a list of strings exactly as provided" },
+          D: { hi: "write() केवल इंटीजर राइट कर सकता है", en: "write() can only write integers" }
+        },
+        ans: "C",
+        exp: "`writelines()` writes each string in an iterable (like a list) directly to the file without automatically appending newline characters."
+      },
+      {
+        num: 69,
+        hi: "निम्नलिखित कथनों को सही (T) या गलत (F) के रूप में चिह्नित करें।\n1. एल्गोरिदम हमेशा एक प्रोग्रामिंग भाषा में लिखे जाने चाहिए।\n2. कम्पाइलेशन हाई-लेवल कोड को मशीन कोड में बदलता है।\n3. टेस्टिंग शुद्धता सुनिश्चित करती है, जबकि डीबगिंग त्रुटियों को दूर करती है।\n4. डॉक्यूमेंटेशन कोड के रखरखाव को बेहतर बनाता है।",
+        en: "Mark the following statements as True (T) or False (F).\n1. Algorithms must always be written in a programming language.\n2. Compilation converts high-level code to machine code.\n3. Testing ensures correctness, debugging removes errors.\n4. Documentation improves the maintainability of code.",
+        options: {
+          A: { hi: "1-F, 2-T, 3-T, 4-T", en: "1-F, 2-T, 3-T, 4-T" },
+          B: { hi: "1-T, 2-T, 3-T, 4-T", en: "1-T, 2-T, 3-T, 4-T" },
+          C: { hi: "1-F, 2-T, 3-T, 4-F", en: "1-F, 2-T, 3-T, 4-F" },
+          D: { hi: "1-F, 2-F, 3-F, 4-T", en: "1-F, 2-F, 3-F, 4-T" }
+        },
+        ans: "A",
+        exp: "Algorithms are language-independent step-by-step procedures (1 is False). Statements 2, 3, and 4 are True."
+      },
+      {
+        num: 70,
+        hi: "पायथन डिक्शनरी में सर्च करने की वर्स्ट-केस टाइम कॉम्प्लेक्सिटी क्या है ?",
+        en: "What is the worst-case time complexity of searching in a Python dictionary ?",
+        options: {
+          A: { hi: "O(n)", en: "O(n)" },
+          B: { hi: "O(1)", en: "O(1)" },
+          C: { hi: "O(n log n)", en: "O(n log n)" },
+          D: { hi: "O(log n)", en: "O(log n)" }
+        },
+        ans: "A",
+        exp: "While average-case lookup in a hash table (dict) is O(1), in the worst case of severe hash collisions it degrades to O(n)."
+      },
+      {
+        num: 71,
+        hi: "फ़ंक्शन को कॉल करते समय जो आर्ग्युमेंट्स पास किए जाते हैं, उन्हें _________ कहा जाता है।",
+        en: "The arguments passed at the time of calling a function are called _________",
+        options: {
+          A: { hi: "एक्चुअल आर्ग्युमेंट्स", en: "actual arguments" },
+          B: { hi: "फ़ॉर्मल आर्ग्युमेंट्स", en: "formal arguments" },
+          C: { hi: "रेफरेंस आर्ग्युमेंट्स", en: "reference arguments" },
+          D: { hi: "वैल्यू आर्ग्युमेंट्स", en: "value arguments" }
+        },
+        ans: "A",
+        exp: "Values passed during a function call are called **actual arguments** (or arguments), whereas variables in the function header are formal parameters."
+      },
+      {
+        num: 72,
+        hi: "निम्नलिखित में से कौन-सा विकल्प गणना के मूल मॉडल को सही ढंग से परिभाषित करता है ?",
+        en: "Which of the following correctly defines the basic model of computation ?",
+        options: {
+          A: { hi: "इनपुट → एल्गोरिदम → आउटपुट", en: "Input → Algorithm → Output" },
+          B: { hi: "इनपुट → स्यूडोकोड → इंटरप्रेटर → आउटपुट", en: "Input → Pseudocode → Interpreter → Output" },
+          C: { hi: "इनपुट → कंट्रोल फ्लो → डीबगिंग → आउटपुट", en: "Input → Control Flow → Debugging → Output" },
+          D: { hi: "इनपुट → प्रोग्राम → कंपाइलर → आउटपुट", en: "Input → Program → Compiler → Output" }
+        },
+        ans: "A",
+        exp: "The fundamental IPO computational model takes Input, processes it via an Algorithm, and produces Output."
+      },
+      {
+        num: 73,
+        hi: "पाइथन में एंगल x को रेडियन से डिग्री में बदलने के लिए किस फ़ंक्शन का उपयोग किया जाता है ?",
+        en: "Which function is used to convert an angle x from radians to degrees in Python ?",
+        options: {
+          A: { hi: "math.degree(x)", en: "math.degree(x)" },
+          B: { hi: "math.degrees(x)", en: "math.degrees(x)" },
+          C: { hi: "math.deg(x)", en: "math.deg(x)" },
+          D: { hi: "math.deg_rad(x)", en: "math.deg_rad(x)" }
+        },
+        ans: "B",
+        exp: "`math.degrees(x)` converts angle `x` from radians to degrees (and `math.radians(x)` converts degrees to radians)."
+      },
+      {
+        num: 74,
+        hi: "अगर arr = np.linspace(0,1,5) है, तो arr[2] क्या है ?",
+        en: "If arr = np.linspace(0,1,5), what is arr[2] ?",
+        options: {
+          A: { hi: "0.25", en: "0.25" },
+          B: { hi: "0.5", en: "0.5" },
+          C: { hi: "0.75", en: "0.75" },
+          D: { hi: "Error", en: "Error" }
+        },
+        ans: "B",
+        exp: "`np.linspace(0, 1, 5)` generates `[0.0, 0.25, 0.5, 0.75, 1.0]`. The element at index 2 is `0.5`."
+      },
+      {
+        num: 75,
+        hi: "निम्नलिखित पायथन कोड का आउटपुट क्या होगा ?",
+        en: "What will be the output of the following Python code ?",
+        code: "x = 10\ndef outer():\n    x = 20\n    def inner():\n        nonlocal x\n        x = 30\n    inner()\n    print(x)\nouter()",
+        options: {
+          A: { hi: "10", en: "10" },
+          B: { hi: "20", en: "20" },
+          C: { hi: "30", en: "30" },
+          D: { hi: "Error", en: "Error" }
+        },
+        ans: "C",
+        exp: "`nonlocal x` inside `inner()` modifies `outer()`'s local variable `x` from `20` to `30`, so `print(x)` prints `30`."
+      },
+      {
+        num: 76,
+        hi: "पायथन में ऐरे एट्रिब्यूट्स को उनके अर्थ से मिलाएँ :",
+        en: "Match array attributes in Python with their meaning :",
+        table: {
+          headersHi: ["एट्रिब्यूट", "अर्थ"],
+          headersEn: ["Attribute", "Meaning"],
+          rows: [
+            { col1Hi: "a. ndim", col1En: "a. ndim", col2Hi: "1. ऐरे में एलिमेंट्स की संख्या", col2En: "1. Number of elements in array" },
+            { col1Hi: "b. shape", col1En: "b. shape", col2Hi: "2. डाइमेंशन्स की संख्या", col2En: "2. Number of dimensions" },
+            { col1Hi: "c. size", col1En: "c. size", col2Hi: "3. डाइमेंशन्स का ट्यूपल", col2En: "3. Tuple of dimensions" },
+            { col1Hi: "d. dtype", col1En: "d. dtype", col2Hi: "4. एलिमेंट्स का डेटा टाइप", col2En: "4. Data type of elements" }
+          ]
+        },
+        options: {
+          A: { hi: "a-1, b-2, c-4, d-3", en: "a-1, b-2, c-4, d-3" },
+          B: { hi: "a-2, b-1, c-3, d-4", en: "a-2, b-1, c-3, d-4" },
+          C: { hi: "a-4, b-3, c-1, d-2", en: "a-4, b-3, c-1, d-2" },
+          D: { hi: "a-2, b-3, c-1, d-4", en: "a-2, b-3, c-1, d-4" }
+        },
+        ans: "D",
+        exp: "ndim → 2 (number of dimensions), shape → 3 (tuple of dimensions), size → 1 (total elements), dtype → 4 (element data type)."
+      },
+      {
+        num: 77,
+        hi: "निम्नलिखित में से कौन सी समस्या पायथन में रिकर्शन का उपयोग करके हल नहीं की जा सकती ?",
+        en: "Which of the following problems cannot be solved using recursion in Python ?",
+        options: {
+          A: { hi: "फिबोनाची", en: "Fibonacci" },
+          B: { hi: "फैक्टोरियल", en: "Factorial" },
+          C: { hi: "कोई नहीं (None)", en: "None" },
+          D: { hi: "टावर ऑफ हनोई", en: "Tower of Hanoi" }
+        },
+        ans: "C",
+        exp: "Fibonacci, Factorial, and Tower of Hanoi are all classic recursive problems, so the correct choice is 'None'."
+      },
+      {
+        num: 78,
+        hi: "Python से जुड़े इन वाक्यों को सही (T) या गलत (F) के तौर पर चिह्नित करें :\n1. list1 = [1, 2, 3]; list2 = list1; list1[0] = 99 करने पर list2 भी अपडेट हो जाएगी।\n2. ट्यूपल्स भी लिस्ट्स की तरह ही इंडेक्सिंग और स्लाइसिंग को सपोर्ट करते हैं।\n3. डिक्शनरी की कुंजियाँ इम्यूटेबल होनी चाहिए।\n4. \"Hello\"[1:4] का परिणाम \"ell\" होता है।",
+        en: "Mark the following statements related to Python as True (T) or False (F) :\n1. list1 = [1, 2, 3]; list2 = list1; list1[0] = 99 will also update list2.\n2. Tuples support indexing and slicing like lists.\n3. Dictionary keys must be immutable objects.\n4. \"Hello\"[1:4] results in \"ell\".",
+        options: {
+          A: { hi: "1-F, 2-F, 3-T, 4-T", en: "1-F, 2-F, 3-T, 4-T" },
+          B: { hi: "1-T, 2-T, 3-F, 4-F", en: "1-T, 2-T, 3-F, 4-F" },
+          C: { hi: "1-T, 2-T, 3-T, 4-F", en: "1-T, 2-T, 3-T, 4-F" },
+          D: { hi: "1-T, 2-T, 3-T, 4-T", en: "1-T, 2-T, 3-T, 4-T" }
+        },
+        ans: "D",
+        exp: "All four statements (1, 2, 3, and 4) are completely True in Python."
+      },
+      {
+        num: 79,
+        hi: "पायथन में स्ट्रिंग मेथड्स के बारे में इनमें से कौन सा कथन गलत है ?",
+        en: "Which of the following statements about string methods in Python is FALSE ?",
+        options: {
+          A: { hi: "capitalize() पूरी स्ट्रिंग के केवल पहले कैरेक्टर को बदलता है।", en: "capitalize() changes only the first character of the entire string." },
+          B: { hi: "upper() ओरिजिनल स्ट्रिंग को बदलता है।", en: "upper() modifies the original string." },
+          C: { hi: "startswith() प्रीफिक्स का ट्यूपल स्वीकार कर सकता है।", en: "startswith() can accept a tuple of prefixes." },
+          D: { hi: "swapcase() अपरकेस को लोअरकेस में और लोअरकेस को अपरकेस में बदलता है।", en: "swapcase() converts uppercase to lowercase and vice versa." }
+        },
+        ans: "B",
+        exp: "Because Python strings are immutable, `upper()` returns a **new** uppercase string without modifying the original string."
+      },
+      {
+        num: 80,
+        hi: "रिकर्सिव बाइनरी सर्च की टाइम कॉम्प्लेक्सिटी क्या है ?",
+        en: "What is the time complexity of recursive binary search ?",
+        options: {
+          A: { hi: "O(1)", en: "O(1)" },
+          B: { hi: "O(n)", en: "O(n)" },
+          C: { hi: "O(n log n)", en: "O(n log n)" },
+          D: { hi: "O(log n)", en: "O(log n)" }
+        },
+        ans: "D",
+        exp: "Recursive binary search halves the problem size on each recursive step, giving O(log n) time complexity."
+      },
+      {
+        num: 81,
+        hi: "file.seek(0, 1) क्या करेगा ?",
+        en: "What will file.seek(0, 1) perform ?",
+        options: {
+          A: { hi: "फ़ाइल पॉइंटर को फ़ाइल की शुरुआत में ले जाएगा।", en: "Move the file pointer to the beginning of the file." },
+          B: { hi: "फ़ाइल पॉइंटर को फ़ाइल के अंत में ले जाएगा।", en: "Move the file pointer to the end of the file." },
+          C: { hi: "फ़ाइल पॉइंटर को फ़ाइल में दूसरी पोजीशन पर ले जाएगा।", en: "Move the file pointer to the second position in the file." },
+          D: { hi: "फ़ाइल पॉइंटर को फ़ाइल की करंट पोजीशन पर ले जाएगा।", en: "Move the file pointer to the current file position." }
+        },
+        ans: "D",
+        exp: "`whence = 1` sets the reference point to the current file position, and an offset of `0` keeps the pointer at the current file position."
+      },
+      {
+        num: 82,
+        hi: "मान लीजिए कि आप Python में arr = np.array([[1,2,3], [4,5,6]]) बनाते हैं। तो arr[1, :2] का आउटपुट क्या होगा ?",
+        en: "Suppose you create arr = np.array([[1,2,3], [4,5,6]]) in Python. What is the output of arr[1, :2] ?",
+        options: {
+          A: { hi: "[1,2]", en: "[1,2]" },
+          B: { hi: "[4,5]", en: "[4,5]" },
+          C: { hi: "[2,3]", en: "[2,3]" },
+          D: { hi: "Error", en: "Error" }
+        },
+        ans: "B",
+        exp: "Row index `1` selects `[4, 5, 6]`, and column slice `:2` selects the first two elements `[4, 5]`."
+      },
+      {
+        num: 83,
+        hi: "अभिकथन A : readline() मेथड पूरी फ़ाइल के कंटेंट को लाइनों की एक लिस्ट के तौर पर रिड करता है।\nकारण R : readline() एक बार में एक लाइन रिड करता है, जब तक कि उसे न्यूलाइन कैरेक्टर न मिल जाए।",
+        en: "Assertion A : The readline() method reads the entire file content as a list of lines.\nReason R : readline() reads one line at a time until it encounters a newline character.",
+        options: {
+          A: { hi: "A और R दोनों सही हैं, और R, A का सही स्पष्टीकरण है", en: "Both A and R are true, and R is the correct explanation of A" },
+          B: { hi: "A और R दोनों सही हैं, लेकिन R, A का सही स्पष्टीकरण नहीं है", en: "Both A and R are true, but R is not the correct explanation of A" },
+          C: { hi: "A सही है, R गलत है", en: "A is true, R is false" },
+          D: { hi: "A गलत है, R सही है", en: "A is false, R is true" }
+        },
+        ans: "D",
+        exp: "`readlines()` (plural) reads all lines as a list; `readline()` reads only a single line at a time. Hence A is false and R is true."
+      },
+      {
+        num: 84,
+        hi: "पायथन में, कौन सा मॉड्यूल π और e जैसे गणितीय कॉन्स्टैन्ट तक पहुँच प्रदान करता है ?",
+        en: "In Python, which module provides access to mathematical constants like π and e ?",
+        options: {
+          A: { hi: "sys", en: "sys" },
+          B: { hi: "cmath", en: "cmath" },
+          C: { hi: "random", en: "random" },
+          D: { hi: "math", en: "math" }
+        },
+        ans: "D",
+        exp: "The `math` module defines standard mathematical constants including `math.pi` and `math.e`."
+      },
+      {
+        num: 85,
+        hi: "निम्नलिखित कोड का आउटपुट क्या होगा ?",
+        en: "What is the output of the following code :",
+        code: "def f(x, y=[]):\n    y.append(x)\n    return y\nprint(f(1))\nprint(f(2))",
+        options: {
+          A: { hi: "[1], [2]", en: "[1], [2]" },
+          B: { hi: "[1], [1, 2]", en: "[1], [1, 2]" },
+          C: { hi: "Error", en: "Error" },
+          D: { hi: "[1, 2], [1, 2]", en: "[1, 2], [1, 2]" }
+        },
+        ans: "B",
+        exp: "Default mutable arguments (`y=[]`) are evaluated once at function definition time and shared across calls, producing `[1]` then `[1, 2]`."
+      },
+      {
+        num: 86,
+        hi: "किसी पूर्णांक के अंकों को रिवर्स करने के लिए आप किस एल्गोरिदम का उपयोग करेंगे ?",
+        en: "Which algorithm would you apply to reverse digits of an integer ?",
+        options: {
+          A: { hi: "यूक्लिडियन जी.सी.डी.", en: "Euclidean GCD" },
+          B: { hi: "डिवाइड एंड मॉड्युलो अप्रोच", en: "Divide and Modulo approach" },
+          C: { hi: "एक्स्पोनेंशिएशन", en: "Exponentiation" },
+          D: { hi: "लिनियर सर्च", en: "Linear Search" }
+        },
+        ans: "B",
+        exp: "Repeatedly extracting the last digit using `% 10` (modulo) and removing it using `// 10` (integer division) reverses an integer's digits."
+      },
+      {
+        num: 87,
+        hi: "मशीन लर्निंग अनुप्रयोगों में, कौन सी पायथन लाइब्रेरी डीप लर्निंग के लिए उच्च-स्तरीय ए.पी.आई. प्रदान करती है ?",
+        en: "In machine learning applications, which Python library provides high-level APIs for deep learning ?",
+        options: {
+          A: { hi: "टेन्सरफ्लो", en: "TensorFlow" },
+          B: { hi: "स्काईकिट-लर्न", en: "scikit-learn" },
+          C: { hi: "नंपी", en: "NumPy" },
+          D: { hi: "पंडास", en: "Pandas" }
+        },
+        ans: "A",
+        exp: "TensorFlow (with integrated Keras) is a premier Python deep learning library offering high-level neural network APIs."
+      },
+      {
+        num: 88,
+        hi: "अगर आप मैथ मॉड्यूल से सिर्फ़ sqrt() फ़ंक्शन को इम्पोर्ट करना चाहते हैं, तो कौन-सा स्टेटमेंट सही है ?",
+        en: "If you want to import only the sqrt() function from the math module, which statement is correct ?",
+        options: {
+          A: { hi: "from math import sqrt", en: "from math import sqrt" },
+          B: { hi: "import math.sqrt", en: "import math.sqrt" },
+          C: { hi: "using math.sqrt", en: "using math.sqrt" },
+          D: { hi: "import sqrt from math", en: "import sqrt from math" }
+        },
+        ans: "A",
+        exp: "The valid Python syntax to import a specific attribute/function from a module is `from <module> import <name>`."
+      },
+      {
+        num: 89,
+        hi: "पायथन में, super() फ़ंक्शन क्या करता है ?",
+        en: "In Python, what does the super() function do ?",
+        options: {
+          A: { hi: "बेस क्लास के मेथड को कॉल करता है", en: "Calls the base class method" },
+          B: { hi: "इंटरनल फ़ंक्शन को कॉल करता है", en: "Calls an internal function" },
+          C: { hi: "करंट क्लास के कंस्ट्रक्टर को कॉल करता है", en: "Calls the current class constructor" },
+          D: { hi: "एक्सटर्नल फ़ंक्शन को कॉल करता है", en: "Calls an external function" }
+        },
+        ans: "A",
+        exp: "`super()` returns a proxy object that delegates method calls (such as `__init__`) to a parent/base class."
+      },
+      {
+        num: 90,
+        hi: "प्रोग्रामिंग भाषाओं की पीढ़ियों का उनकी विशेषताओं से मिलान करें :",
+        en: "Match the programming language generations with their characteristics :",
+        table: {
+          headersHi: ["पीढ़ी", "विशेषता"],
+          headersEn: ["Generation", "Characteristic"],
+          rows: [
+            { col1Hi: "1. 1जीएल (मशीन)", col1En: "1. 1GL (Machine)", col2Hi: "a. असेम्ब्ली निमोनिक्स का उपयोग", col2En: "a. Use of assembly mnemonics" },
+            { col1Hi: "2. 2जीएल (असेम्ब्ली)", col1En: "2. 2GL (Assembly)", col2Hi: "b. समस्या-उन्मुख, पोर्टेबल", col2En: "b. Problem-oriented, portable" },
+            { col1Hi: "3. 3जीएल (हाई-लेवल)", col1En: "3. 3GL (High-level)", col2Hi: "c. बाइनरी निर्देश", col2En: "c. Binary instructions" },
+            { col1Hi: "4. 4जीएल", col1En: "4. 4GL", col2Hi: "d. डिक्लेरेटिव, प्राकृतिक भाषा के अधिक करीब", col2En: "d. Declarative, closer to natural language" }
+          ]
+        },
+        options: {
+          A: { hi: "1-a, 2-c, 3-d, 4-b", en: "1-a, 2-c, 3-d, 4-b" },
+          B: { hi: "1-d, 2-c, 3-b, 4-a", en: "1-d, 2-c, 3-b, 4-a" },
+          C: { hi: "1-c, 2-b, 3-a, 4-d", en: "1-c, 2-b, 3-a, 4-d" },
+          D: { hi: "1-c, 2-a, 3-b, 4-d", en: "1-c, 2-a, 3-b, 4-d" }
+        },
+        ans: "D",
+        exp: "1GL → Binary instructions (c), 2GL → Assembly mnemonics (a), 3GL → Problem-oriented/portable (b), 4GL → Declarative/natural language-like (d)."
+      },
+      {
+        num: 91,
+        hi: "कौन सी स्ट्रिंग isupper() के लिए True रिटर्न करेगी ?",
+        en: "Which string will return True for isupper() ?",
+        options: {
+          A: { hi: "\"HELLO123\"", en: "\"HELLO123\"" },
+          B: { hi: "\"HELLO\"", en: "\"HELLO\"" },
+          C: { hi: "\"HeLLo\"", en: "\"HeLLo\"" },
+          D: { hi: "\"HELLO WORLD\"", en: "\"HELLO WORLD\"" }
+        },
+        ans: "B",
+        exp: "Official Exam Key: (B) \"HELLO\" (pure uppercase letters). Note: In Python's actual runtime, \"HELLO123\" and \"HELLO WORLD\" also return True because `isupper()` checks whether all cased characters are uppercase."
+      },
+      {
+        num: 92,
+        hi: "नीचे दिए गए पायथन कोड पर विचार करें।\nइनमें से कौन-सी कॉल्स सही हैं ?\n1. f(5)\n2. f(5, 20)\n3. f(5, y=15)\n4. f(5, 20, 30, a=40)",
+        en: "Consider the following Python code.\nWhich of the following calls are valid ?\n1. f(5)\n2. f(5, 20)\n3. f(5, y=15)\n4. f(5, 20, 30, a=40)",
+        code: "def f(x, y=10, *args, **kwargs):\n    return x + y",
+        options: {
+          A: { hi: "केवल 1, 2", en: "1, 2 only" },
+          B: { hi: "केवल 1, 3, 4", en: "1, 3, 4 only" },
+          C: { hi: "केवल 2, 3, 4", en: "2, 3, 4 only" },
+          D: { hi: "1, 2, 3, 4", en: "1, 2, 3, 4" }
+        },
+        ans: "D",
+        exp: "All 4 calls are valid: `x` is required, `y` has a default value, `*args` captures extra positional arguments (`30`), and `**kwargs` captures extra keyword arguments (`a=40`)."
+      },
+      {
+        num: 93,
+        hi: "सिम्बॉलिक मैथमेटिक्स के लिए कौन सी पायथन लाइब्रेरी सबसे उपयुक्त है ?",
+        en: "Which Python library is best suited for symbolic mathematics ?",
+        options: {
+          A: { hi: "NumPy", en: "NumPy" },
+          B: { hi: "Pandas", en: "Pandas" },
+          C: { hi: "SymPy", en: "SymPy" },
+          D: { hi: "Matplotlib", en: "Matplotlib" }
+        },
+        ans: "C",
+        exp: "SymPy is Python's dedicated library for symbolic mathematics (algebraic simplification, calculus, symbolic equation solving)."
+      },
+      {
+        num: 94,
+        hi: "निम्नलिखित पायथन कोड का आउटपुट क्या होगा ?",
+        en: "What will be the output of following Python code ?",
+        code: "f = open(\"data.txt\", \"w+\")\nf.write(\"ABCDE\")\nf.seek(2)\nprint(f.read())",
+        options: {
+          A: { hi: "ABCDE", en: "ABCDE" },
+          B: { hi: "CDE", en: "CDE" },
+          C: { hi: "DE", en: "DE" },
+          D: { hi: "ABC", en: "ABC" }
+        },
+        ans: "B",
+        exp: "After writing \"ABCDE\", `f.seek(2)` moves the pointer to index 2 ('C'), so `f.read()` reads the remainder `\"CDE\"`."
+      },
+      {
+        num: 95,
+        hi: "एक हाई-लेवल प्रोग्राम को मशीन-रिडेबल कोड में बदलने की प्रक्रिया को _________ कहा जाता है।",
+        en: "The act of converting a high-level program into machine-readable code is called :",
+        options: {
+          A: { hi: "एग्जीक्यूशन", en: "Execution" },
+          B: { hi: "कम्पाइलेशन", en: "Compilation" },
+          C: { hi: "पार्सिंग", en: "Parsing" },
+          D: { hi: "लिंकिंग", en: "Linking" }
+        },
+        ans: "B",
+        exp: "Compilation translates high-level source code into low-level machine-readable code."
+      },
+      {
+        num: 96,
+        hi: "इनमें से कौन-से ऐरे बनाने वाले फ़ंक्शन स्टेप साइज़ के बजाय पॉइंट्स की संख्या पर निर्भर करते हैं ?\n1. np.arange()\n2. np.linspace()\n3. np.logspace()\n4. np.zeros()",
+        en: "Which of the following array creation routines depend on the number of points rather than step size ?\n1. np.arange()\n2. np.linspace()\n3. np.logspace()\n4. np.zeros()",
+        options: {
+          A: { hi: "केवल 1, 3", en: "1, 3 only" },
+          B: { hi: "केवल 2, 3", en: "2, 3 only" },
+          C: { hi: "केवल 2, 4", en: "2, 4 only" },
+          D: { hi: "केवल 1, 2", en: "1, 2 only" }
+        },
+        ans: "B",
+        exp: "`np.linspace(start, stop, num)` and `np.logspace(start, stop, num)` take the number of sample points (`num`), whereas `np.arange()` takes a step size."
+      },
+      {
+        num: 97,
+        hi: "पायथन में sys.modules डिक्शनरी का क्या उद्देश्य है ?",
+        en: "What is the objective of sys.modules dictionary in Python ?",
+        options: {
+          A: { hi: "यह इम्पोर्ट किए गए मॉड्यूल्स के सभी फ़ंक्शन्स को स्टोर करता है।", en: "It stores all functions from the imported modules." },
+          B: { hi: "यह ट्रैक करता है कि मौजूदा सेशन में कौन-से मॉड्यूल्स लोड किए गए हैं।", en: "It tracks which modules have been loaded in the current session." },
+          C: { hi: "यह इम्पोर्ट स्टेटमेंट्स के रिज़ल्ट्स को कैश करता है।", en: "It caches the results of import statements." },
+          D: { hi: "यह मॉड्यूल्स के फ़ाइल पाथ्स को स्टोर करता है।", en: "It stores the file paths of modules." }
+        },
+        ans: "B",
+        exp: "`sys.modules` is a dictionary mapping module names to module objects that have already been loaded in the current Python session."
+      },
+      {
+        num: 98,
+        hi: "बिना प्रोग्राम को असल में चलाए, हर स्टेप को मैन्युअली ट्रेस करके और वेरिएबल की वैल्यूज़ की जाँच करके एल्गोरिदम की सही होने की पुष्टि करने की प्रक्रिया को क्या कहते हैं ?",
+        en: "What is the process of verifying the correctness of an algorithm by manually tracing each step and examining the values of variables, without actually executing the program is called ?",
+        options: {
+          A: { hi: "ड्राई साल्ट", en: "Dry salt" },
+          B: { hi: "ड्राई रन", en: "Dry run" },
+          C: { hi: "ड्राई आउटपुट", en: "Dry output" },
+          D: { hi: "ड्राई इनपुट", en: "Dry input" }
+        },
+        ans: "B",
+        exp: "A **Dry Run** is a manual pen-and-paper walkthrough of an algorithm's execution and variable states."
+      },
+      {
+        num: 99,
+        hi: "यदि d = {\"A\":1, \"B\":2}, तो d.get(\"C\", 5) क्या रिटर्न करेगा ?",
+        en: "If d = {\"A\":1, \"B\":2}, what will d.get(\"C\", 5) return ?",
+        options: {
+          A: { hi: "5", en: "5" },
+          B: { hi: "0", en: "0" },
+          C: { hi: "कोई नहीं", en: "None" },
+          D: { hi: "एरर", en: "Error" }
+        },
+        ans: "A",
+        exp: "Since key `\"C\"` is not in dictionary `d`, `d.get(\"C\", 5)` returns the specified default value `5`."
+      },
+      {
+        num: 100,
+        hi: "कमांड लाइन आर्ग्युमेंट्स के बारे में कौन सा कथन सही है ?",
+        en: "Which statement about command line arguments is CORRECT ?",
+        options: {
+          A: { hi: "ये डिफ़ॉल्ट रूप से इंटीजर्स के तौर पर स्टोर होते हैं", en: "They are stored as integers by default" },
+          B: { hi: "ये केवल फ़ंक्शंस के अंदर उपलब्ध होते हैं", en: "They are available only inside functions" },
+          C: { hi: "ये स्ट्रिंग्स के तौर पर स्टोर होते हैं", en: "They are stored as strings" },
+          D: { hi: "इनके लिए फ़ाइल हैंडलिंग की ज़रूरत होती है", en: "They require file handling" }
+        },
+        ans: "C",
+        exp: "Command-line arguments in `sys.argv` are always stored as a list of strings (`str`)."
+      }
+    ];
+
+    // State Management
+    const userAnswers = {}; // { qNum: { selected: 'A' | null, revealed: boolean } }
+    let showAllAnswers = false;
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const navGrid = document.getElementById("navGrid");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const correctDisplay = document.getElementById("correctDisplay");
+    const wrongDisplay = document.getElementById("wrongDisplay");
+    const attemptedDisplay = document.getElementById("attemptedDisplay");
+    const progressBar = document.getElementById("progressBar");
+    const langSelect = document.getElementById("langSelect");
+    const filterSelect = document.getElementById("filterSelect");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatMultiline(text) {
+      return escapeHtml(text).replace(/\n/g, "<br>");
+    }
+
+    // Build Matching Table HTML if present
+    function renderTable(table) {
+      if (!table) return "";
+      let rowsHtml = table.rows.map(r => {
+        const col1 = r.col1Hi
+          ? `<span class="lang-block-hi hindi-text block font-medium">${escapeHtml(r.col1Hi)}</span><span class="lang-block-en block text-slate-700">${escapeHtml(r.col1En)}</span>`
+          : `<span>${escapeHtml(r.col1)}</span>`;
+        const col2 = r.col2Hi
+          ? `<span class="lang-block-hi hindi-text block font-medium">${escapeHtml(r.col2Hi)}</span><span class="lang-block-en block text-slate-700">${escapeHtml(r.col2En)}</span>`
+          : `<span>${escapeHtml(r.col2)}</span>`;
+        return `<tr class="border-t border-slate-200"><td class="p-2.5 align-top">${col1}</td><td class="p-2.5 align-top border-l border-slate-200">${col2}</td></tr>`;
+      }).join("");
+
+      return `
+        <div class="my-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse bg-slate-50/70">
+            <thead class="bg-slate-100 text-slate-800 font-bold">
+              <tr>
+                <th class="p-2.5 w-1/2">
+                  <span class="lang-block-hi hindi-text">${escapeHtml(table.headersHi[0])}</span>
+                  <span class="lang-block-en">${escapeHtml(table.headersEn[0])}</span>
+                </th>
+                <th class="p-2.5 w-1/2 border-l border-slate-200">
+                  <span class="lang-block-hi hindi-text">${escapeHtml(table.headersHi[1])}</span>
+                  <span class="lang-block-en">${escapeHtml(table.headersEn[1])}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Build Navigation Grid
+    function renderNavGrid() {
+      navGrid.innerHTML = quizData.map(q => {
+        const state = userAnswers[q.num];
+        let btnClass = "bg-white border-slate-300 text-slate-700 hover:bg-indigo-50";
+        if (state && state.selected) {
+          btnClass = state.selected === q.ans
+            ? "bg-emerald-600 border-emerald-600 text-white font-bold"
+            : "bg-rose-600 border-rose-600 text-white font-bold";
+        } else if (state && state.revealed) {
+          btnClass = "bg-amber-100 border-amber-400 text-amber-900 font-semibold";
+        }
+        return `<a href="#q-${q.num}" class="text-center py-1 rounded-lg border text-xs transition ${btnClass}">${q.num}</a>`;
+      }).join("");
+    }
+
+    // Update Top Scoreboard
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let attempted = 0;
+
+      quizData.forEach(q => {
+        const state = userAnswers[q.num];
+        if (state && state.selected) {
+          attempted++;
+          if (state.selected === q.ans) correct++;
+          else wrong++;
+        }
+      });
+
+      scoreDisplay.textContent = correct;
+      correctDisplay.textContent = correct;
+      wrongDisplay.textContent = wrong;
+      attemptedDisplay.textContent = attempted;
+
+      const pct = Math.round((attempted / quizData.length) * 100);
+      progressBar.style.width = `${pct}%`;
+      renderNavGrid();
+    }
+
+    // Render all question cards
+    function renderQuestions() {
+      const filter = filterSelect.value;
+
+      const filtered = quizData.filter(q => {
+        const state = userAnswers[q.num];
+        if (filter === "unanswered") return !state || !state.selected;
+        if (filter === "correct") return state && state.selected === q.ans;
+        if (filter === "wrong") return state && state.selected && state.selected !== q.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        questionsContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+            <p class="text-slate-600 font-medium">No questions match the selected filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      questionsContainer.innerHTML = filtered.map(q => {
+        const state = userAnswers[q.num] || { selected: null, revealed: false };
+        const isRevealed = showAllAnswers || state.revealed || Boolean(state.selected);
+        const isLocked = Boolean(state.selected);
+
+        const optionsHtml = ["A", "B", "C", "D"].map(optKey => {
+          const opt = q.options[optKey];
+          let cardStyle = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+          let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+          let statusIcon = "";
+
+          if (isRevealed) {
+            if (optKey === q.ans) {
+              cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500";
+              badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✓ Correct</span>`;
+            } else if (state.selected === optKey && optKey !== q.ans) {
+              cardStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+              badgeStyle = "bg-rose-600 text-white border-rose-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">✕ Wrong</span>`;
+            } else {
+              cardStyle = "border-slate-200 bg-slate-50/60 text-slate-500";
+            }
+          }
+
+          return `
+            <button type="button"
+                    data-q="${q.num}"
+                    data-opt="${optKey}"
+                    ${isLocked ? "disabled" : ""}
+                    class="option-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${cardStyle} ${isLocked ? "cursor-default" : "cursor-pointer"}">
+              <span class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold mt-0.5 ${badgeStyle}">
+                ${optKey}
+              </span>
+              <span class="flex-1 text-sm leading-relaxed">
+                <span class="lang-block-hi hindi-text block font-medium">${escapeHtml(opt.hi)}</span>
+                <span class="lang-block-en block">${escapeHtml(opt.en)}</span>
+              </span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join("");
+
+        const codeHtml = q.code
+          ? `<pre class="my-3 p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-xs sm:text-sm overflow-x-auto leading-relaxed border border-slate-800"><code>${escapeHtml(q.code)}</code></pre>`
+          : "";
+
+        const tableHtml = renderTable(q.table);
+
+        const explanationHtml = isRevealed
+          ? `
+            <div class="mt-4 p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-slate-800">
+              <div class="flex items-center gap-2 font-bold text-indigo-900 mb-1">
+                <span>Correct Answer: Option (${q.ans})</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(q.exp)}</p>
+            </div>
+          `
+          : "";
+
+        return `
+          <article id="q-${q.num}" class="scroll-mt-28 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 transition hover:shadow-md">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm">
+                Question ${q.num}
+              </span>
+              <button type="button"
+                      data-reveal="${q.num}"
+                      class="reveal-btn px-3 py-1 rounded-xl text-xs font-semibold border transition ${
+                        isRevealed
+                          ? "bg-slate-100 text-slate-600 border-slate-200"
+                          : "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300"
+                      }">
+                ${isRevealed ? "Answer Shown" : "Show Answer"}
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <div class="space-y-2 text-sm sm:text-base text-slate-900 leading-relaxed">
+              <p class="lang-block-hi hindi-text font-semibold text-slate-900">${formatMultiline(q.hi)}</p>
+              <p class="lang-block-en font-medium text-slate-800">${formatMultiline(q.en)}</p>
+            </div>
+
+            ${codeHtml}
+            ${tableHtml}
+
+            <!-- Options Grid -->
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Event Delegation for Options & Show Answer Buttons
+    questionsContainer.addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".option-btn");
+      if (optBtn) {
+        const qNum = Number(optBtn.dataset.q);
+        const optKey = optBtn.dataset.opt;
+        if (!userAnswers[qNum] || !userAnswers[qNum].selected) {
+          userAnswers[qNum] = { selected: optKey, revealed: true };
+          updateStats();
+          renderQuestions();
+        }
+        return;
+      }
+
+      const revBtn = e.target.closest(".reveal-btn");
+      if (revBtn) {
+        const qNum = Number(revBtn.dataset.reveal);
+        const current = userAnswers[qNum] || { selected: null, revealed: false };
+        userAnswers[qNum] = { ...current, revealed: !current.revealed };
+        renderNavGrid();
+        renderQuestions();
+      }
+    });
+
+    // Language Mode Switcher
+    langSelect.addEventListener("change", (e) => {
+      document.body.classList.remove("lang-en", "lang-hi");
+      if (e.target.value === "en") document.body.classList.add("lang-en");
+      if (e.target.value === "hi") document.body.classList.add("lang-hi");
+    });
+
+    // Filter Switcher
+    filterSelect.addEventListener("change", () => {
+      renderQuestions();
+    });
+
+    // Toggle All Answers
+    toggleAllBtn.addEventListener("click", () => {
+      showAllAnswers = !showAllAnswers;
+      toggleAllBtn.textContent = showAllAnswers ? "Hide All Answers" : "Show All Answers";
+      toggleAllBtn.classList.toggle("bg-blue-600", !showAllAnswers);
+      toggleAllBtn.classList.toggle("hover:bg-blue-700", !showAllAnswers);
+      toggleAllBtn.classList.toggle("bg-emerald-600", showAllAnswers);
+      toggleAllBtn.classList.toggle("hover:bg-emerald-700", showAllAnswers);
+      renderQuestions();
+    });
+
+    // Reset Modal Controls
+    resetBtn.addEventListener("click", () => {
+      resetModal.classList.remove("hidden");
+      resetModal.classList.add("flex");
+    });
+
+    cancelResetBtn.addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+
+    confirmResetBtn.addEventListener("click", () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      showAllAnswers = false;
+      toggleAllBtn.textContent = "Show All Answers";
+      toggleAllBtn.className = "px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition";
+      filterSelect.value = "all";
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+      updateStats();
+      renderQuestions();
+    });
+
+    // Initial Render
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>
